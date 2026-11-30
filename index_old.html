@@ -106,10 +106,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="row">
       <div class="col-md-12">
         <div class="block">
-          <h1 class="animated fadeInUp">Protect Your Geospatial Data with MapSafe</h1>
+          <h1 class="animated fadeInUp">MapSafe Data Sovereignty Tool</h1>
           <p class="animated fadeInUp">
-            Protect sensitive locations, encrypt your geospatial datasets and verify their integrity with a single web-based tool.<br>
-            MapSafe processes your datasets locally in your browser, without requiring you to upload them to a server for processing.
+            MapSafe provides a comprehensive solution for protecting geospatial data through obfuscation, encryption, and notarisation.<br>
+            All processing is performed client-side within the web browser, ensuring that the geospatial data remains on the user’s machine and is never exposed in an unprotected form.
           </p>
         </div>
       </div>
@@ -126,12 +126,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <div class="section-title">
             <h2>About MapSafe</h2>
             <p>
-              Sharing geospatial data is essential for research, planning and decision-making, but revealing precise locations can put individuals, communities and sensitive sites at risk.
-              MapSafe brings together spatial masking, encryption and blockchain notarisation to help you manage these risks and retain control over access to your data.
+              MapSafe provides end-to-end protection for sensitive geospatial datasets through obfuscation, encryption, and notarisation.
+              These capabilities are implemented directly within the browser using widely adopted open-source JavaScript libraries, removing the need for any software installation or downloads.
             </p>
           </div>
           <p>
-            Designed for researchers, GIS professionals, organisations and communities, MapSafe makes geospatial data protection accessible without the need to install specialist software.
+            Designed for a broad range of users—from GIS professionals and researchers to beginners—MapSafe simplifies the process of securing geospatial data, making robust and previously complex protection techniques accessible and easy to apply.
           </p>
         </div>
       </div>
@@ -153,8 +153,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="section-title">
           <a href="safeguard.html" target="_blank"><h2>SAFEGUARDING</h2></a>
           <p>
-            MapSafe combines three complementary techniques to help you protect sensitive geospatial information before sharing it.<br>
-            Together, they address location privacy, access control and data integrity.
+            MapSafe employs three complementary techniques to fully protect sensitive geospatial datasets.<br>
+            These techniques are applied sequentially to ensure layered and robust data security.
           </p>
         </div>
       </div>
@@ -166,8 +166,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <i class="icon ion-android-pin"></i>
           <h4>Geospatial Masking</h4>
           <p>
-            Reduce the risk of revealing sensitive locations through <b>geomasking</b> or <b>binning</b> (spatial aggregation).
-            These techniques obscure precise locations while aiming to retain useful spatial patterns in the data.
+            MapSafe enables users to apply <b>geomasking</b> or <b>binning</b> techniques to obscure precise coordinates.
+            This allows maps to be shared with approximate locations that preserve overall spatial patterns, while reducing the risk of exposing sensitive information or compromising individual privacy.
           </p>
         </div>
       </div>
@@ -177,8 +177,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <i class="icon ion-ios-locked"></i>
           <h4>Encryption</h4>
           <p>
-            Protect your geospatial datasets through <b>encryption</b> and restrict access using passphrases.
-            MapSafe uses the browser’s built-in Web Crypto API to encrypt data and supports sharing different levels of spatial detail.
+            The masked geospatial dataset is further secured through <b>encryption</b>, transforming the data into a form that is not recoverable by an adversary.
+            MapSafe utilises the Web Crypto API, a cryptographic toolkit built directly into modern web browsers.
           </p>
         </div>
       </div>
@@ -188,8 +188,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <i class="icon ion-ribbon-b"></i>
           <h4>Notarisation</h4>
           <p>
-            MapSafe generates a cryptographic hash of the encrypted file and <b>notarises</b> it on the Ethereum blockchain.
-            This creates a record that recipients can use to check whether the file has changed since notarisation.
+            Finally, MapSafe generates a hash of the encrypted, obfuscated geospatial data and <b>notarises</b> it as a public record on the tamper-proof Ethereum blockchain.
+            This ensures the digital signature remains unchanged and can be reliably used to verify the integrity of the encrypted dataset.
           </p>
         </div>
       </div>
@@ -206,7 +206,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     src="https://www.youtube.com/embed/IfVpUDfROUQ?autoplay=0"
     allowfullscreen>
   </iframe>
-  <p style="margin-top: 10px;">Watch how to safeguard a geospatial dataset and verify its integrity using MapSafe.</p>
+  <p style="margin-top: 10px;">This video shows how to safeguard and verify your dataset, from start to finish.</p>
 </div>
 
 <!-- Service Start -->
@@ -217,8 +217,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="section-title">
           <a href="verification.html" target="_blank"><h2>Verification</h2></a>
           <p>
-            MapSafe helps recipients check the integrity of shared geospatial data by comparing the encrypted file’s hash with the corresponding blockchain record,
-            before decrypting and viewing the dataset at their permitted level of detail.
+            The verification process compares the hash of the encrypted file with the corresponding value recorded on the Ethereum blockchain,
+            after which the user can proceed with decryption and display of the dataset.
           </p>
         </div>
       </div>
@@ -230,8 +230,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <i class="icon ion-android-checkmark-circle"></i>
           <h4>Verification</h4>
           <p>
-            When a recipient loads an encrypted dataset, MapSafe generates a cryptographic hash for <b>verification</b> against the previously notarised value.
-            A matching hash indicates that the file has not changed since notarisation.
+            The sovereign party loads the encrypted dataset, after which MapSafe generates a hash for <b>verification</b> against the value stored on the blockchain.
+            A match confirms that the data has not been tampered with, allowing the user to proceed with decryption.
           </p>
         </div>
       </div>
@@ -241,8 +241,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <i class="icon ion-unlocked"></i>
           <h4>Decryption</h4>
           <p>
-            <b>Decryption</b> restores the data from its encrypted form using the appropriate passphrase.
-            Recipients can decrypt the level of spatial detail corresponding to the passphrase they have been given.
+            <b>Decryption</b> applies the encryption key to restore the data from its protected form.
+            Depending on the recipient’s access level, a passphrase of a specified strength is provided, enabling decryption to a corresponding level that reveals different representations of the original data.
           </p>
         </div>
       </div>
@@ -252,8 +252,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <i class="icon ion-android-globe"></i>
           <h4>Display</h4>
           <p>
-            View the decrypted geospatial dataset directly in your browser.
-            Depending on the level of access granted, recipients can view the original dataset or a masked representation.
+            In the final step, the geospatial dataset is presented at varying levels of resolution.
+            Based on their access privileges, users are shown either the original dataset or an appropriately masked representation.
           </p>
         </div>
       </div>
