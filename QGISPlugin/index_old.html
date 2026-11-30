@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3F5J4K9');</script>
+<!-- End Google Tag Manager -->
+  	<title>MapSafe QGIS Plugin</title>
+	<link rel="icon" type="image/x-icon" href="images/icon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+		
+		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="css/style.css">
+
+		<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+
+
+	<style>
+		* {
+		box-sizing: border-box;
+		}
+
+		.row {
+		display: flex;
+		}
+
+		/* Create two equal columns that sits next to each other */
+		.column {
+		flex: 50%;
+		padding: 5px;
+		height: 300px; /* Should be removed. Only for demonstration */
+		}
+	</style>
+
+
+  </head>
+  <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3F5J4K9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+		
+		<div class="wrapper d-flex align-items-stretch">
+			<nav id="sidebar">
+				<div class="custom-menu">
+					<button type="button" id="sidebarCollapse" class="btn btn-primary">
+	          <i class="fa fa-bars"></i>
+	          <span class="sr-only">Toggle Menu</span>
+	        </button>
+        </div>
+				<div class="p-4 pt-5">
+		  		<h1><a href="index_old.html" class="logo">MapSafe</a></h1>
+	        <ul class="list-unstyled components mb-5">
+	          
+			  <li>
+	              <a href="index_old.html">Home</a>
+	          </li>
+
+			  <li>
+	              <a href="gettingstarted_old.html">Getting Started</a>
+	          </li>
+
+			  <li class="active">
+	            <a id="my-ele" href="#homeSubmenu" data-toggle="collapse" aria-expanded="true" class="dropdown-toggle">Safeguard</a>
+	            <ul class="collapse list-unstyled" id="homeSubmenu">
+                <li>
+                    <a href="anonymise_old.html">Anonymise</a>
+                </li>
+                <li>
+                    <a href="encrypt_old.html">Encrypt</a>
+                </li>
+                <li>
+                    <a href="notarise_old.html">Notarise</a>
+                </li>
+	            </ul>
+	          </li>
+	          
+	          <li>
+              <a id="my-ele2" href="#pageSubmenu" data-toggle="collapse" aria-expanded="true" class="dropdown-toggle">Verification</a>
+              <ul class="collapse list-unstyled" id="pageSubmenu">
+                <li>
+                    <a href="verify_old.html">Verify</a>
+                </li>
+                <li>
+                    <a href="decrypt_old.html">Decrypt</a>
+                </li>                
+              </ul>
+	          </li>
+			  <li>
+	              <a href="shield_old.html">Shield Passphrase</a>
+	          </li>	          
+	          <li>
+              <a href="contact_old.html">Contact</a>
+	          </li>
+	        </ul>
+
+			<!--
+	        <div class="mb-5">
+			<h3 class="h6">Subscribe for newsletter</h3>
+			  <form action="#" class="colorlib-subscribe-form">
+	            <div class="form-group d-flex">
+	            	<div class="icon"><span class="icon-paper-plane"></span></div>
+	              <input type="text" class="form-control" placeholder="Enter Email Address">
+	            </div>
+	          </form>
+			</div>
+			-->
+
+	        
+
+	      </div>
+    	</nav>
+
+        <!-- Page Content  -->
+      <div id="content" class="p-4 p-md-5 pt-5">
+
+			<div class="container-fluid" style="height: 200px; vertical-align: left" id="home">
+				<div class="row" style="height: 100%">
+					<div class="col" style="text-align: left">
+						<span class="img-wrapper"></span>
+						<img src="images/mapsafe_logo_name.png" style="height: 200px; width: 800px" "vertical-align: left;">
+					</div>
+					<div class="col" style="float:left; position: relative; top: 10%">
+						<div class="text-wrapper">
+							
+						</div>
+					</div>
+				</div>
+			</div>
+
+		<hr>
+
+		 
+
+		<style>
+			p {
+				width:100%;				
+				text-align:left;
+			}
+
+		</style>
+
+			<div class="row">
+				<div class="column" >
+						<p>
+							Use the MapSafe QGIS plugin to protect sensitive geospatial datasets before publishing or displaying them on maps.
+
+							Combine location privacy, access control and data integrity mechanisms within a single workflow in your familiar QGIS desktop environment. 
+
+						</p>
+						<p>
+							
+							Anonymise sensitive locations using donut masking or hexagonal binning to create datasets with different levels of spatial detail.
+							Encrypt the resulting datasets using symmetric-key encryption, and protect the passphrase using public-key encryption so that only intended recipients can decrypt it.
+							Notarise the final encrypted volume's filename and cryptographic hash on the blockchain as a public record. 
+							<br> <br>
+
+							As a data recipient, verify the integrity of the encrypted volume against the notarised record before decrypting and displaying the dataset at your permitted level of detail.
+							The plugin brings these complementary security functions together in a single graphical workflow within QGIS. 
+
+						</p>
+						<p>
+							Our QGIS-based geoprivacy plugin replicates and advances our recent browser-based geoprivacy tool of the same name <a href="https://www.mapsafe.xyz" target="_blank">https://www.mapsafe.xyz</a> . 
+							The ``MapSafe: A complete tool for achieving geospatial data sovereignty''  
+							<a href="https://onlinelibrary.wiley.com/doi/10.1111/tgis.13094" target="_blank">paper</a> describes how the tool
+							offers a complete approach for sovereign data owners to safeguard sensitive geospatial data by anonymising, encrypting, and notarising it.
+							The QGIS plugin brings this functionality into the desktop GIS environment.
+						</p>
+						
+						
+
+
+				</div>
+				<div class="column" >
+					<iframe width="600" height="350"
+						src="https://www.youtube.com/embed/gq4wX3kMTfE?autoplay=0">
+						<p>Watch how to safeguard and access a geospatial dataset using the MapSafe QGIS plugin.</p> 
+					</iframe>
+				</div>
+			</div>	
+			
+			
+
+			<style>
+				body {
+					font-family: 'Open Sans', sans-serif;
+					margin: 0;
+					padding: 0;
+					background-color: #f9f9f9;
+					color: #333;
+				}
+		
+				.container {
+					max-width: 1200px;
+					margin: 0 auto;
+					
+				}
+		
+				h1, h2 {
+					color: #4c4c4c;
+					text-align: center;
+				}
+		
+				h1 {
+					font-size: 2.5rem;
+					margin-bottom: 20px;
+				}
+		
+				h2 {
+					font-size: 1.8rem;
+					margin-top: 40px;
+				}
+		
+				
+		
+				.section {
+					background-color: #fff;					
+					margin-bottom: 20px;
+					box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+					border-radius: 8px;
+				}
+		
+				.flex-container {
+					display: flex;
+					flex-wrap: wrap;
+					justify-content: space-between;
+				}
+		
+				.flex-item {
+					flex: 1 1 calc(33.333% - 20px);
+					margin: 10px;
+					background-color: #ffffff;
+					padding: 20px;
+					box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+					border-radius: 8px;
+				}
+		
+				.flex-item h3 {
+					text-align: center;
+					color: #4c4c4c;
+					font-size: 1.5rem;
+					margin-bottom: 10px;
+				}
+		
+				.flex-item p {
+					text-align: center;
+				}
+		
+				.icon {
+					font-size: 40px;
+					color: #4c4c4c;
+					text-align: center;
+					margin-bottom: 10px;
+				}
+		
+				.flex-item img {
+					display: block;
+					margin: 0 auto 10px;
+				}
+		
+				@media (max-width: 768px) {
+					.flex-item {
+						flex: 1 1 100%;
+					}
+				}
+
+				/* Ensure headings and text are left-aligned with no padding */
+				.container, .row, .col, .section-title {
+					padding: 0;
+					margin: 0;
+				}
+
+				/* Left-align the text in the container */
+				.container p, .container h2 {
+					text-align: left;
+				}
+
+				/* Optional: Add padding to avoid text touching the edges */
+				.container {
+					padding-left: 20px;
+					padding-right: 20px;
+				}
+
+				/* Ensure consistent text alignment inside flex items */
+				.flex-container .flex-item {
+					text-align: left;
+				}
+
+			</style>
+
+			<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+			
+			<style>
+				p {
+					width:100%;				
+					text-align:left;
+				}
+	
+			</style>
+
+				<div class="container">
+					<div class="row">
+						<div class="col-md-7">
+							<div class="block">
+								<div class="section-title">
+									<h2>About MapSafe</h2>
+									<p> Safeguard sensitive geospatial datasets using three complementary techniques: anonymise, encrypt and notarise.
+						The browser-based MapSafe tool implements these functions using open-source JavaScript libraries without requiring software installation. The QGIS plugin brings the corresponding workflow into QGIS. 
+						</p>
+								</div>
+								<p>Whether you are a GIS professional, researcher or new to GIS, use MapSafe to safeguard and share sensitive geospatial data through an integrated workflow. </p>
+							</div>
+						</div><!-- .col-md-7 close -->
+						<div class="col-md-5">
+							<div class="block">
+								<img src="images/Methodology_QGISPlugin.png" alt="Img">
+							</div>
+						</div><!-- .col-md-5 close -->
+					</div>
+				</div>
+		
+				
+					
+
+			<div class="container">
+				
+				<h2>Safeguarding</h2>
+				<p>Protect sensitive geospatial information before sharing it using three complementary techniques in sequence. Together, they address location privacy, access control and data integrity.</p>
+		
+				<div class="flex-container">
+					<div class="flex-item">
+						<div class="icon"><i class="icon ion-android-pin"></i></div>
+						<h3>Anonymise</h3>
+						<p>Reduce the risk of revealing sensitive locations using donut masking or hexagonal binning (spatial aggregation). Obscure precise locations while retaining useful spatial patterns where possible.</p>
+					</div>
+					<div class="flex-item">
+						<div class="icon"><i class="icon ion-ios-locked"></i></div>
+						<h3>Encrypt</h3>
+						<p>Encrypt your geospatial datasets using AES encryption through the PyCryptodome Python library. Control access to different levels of spatial detail by sharing the appropriate passphrases.</p>
+					</div>
+					<div class="flex-item">
+						<div class="icon"><i class="icon ion-ribbon-b"></i></div>
+						<h3>Notarise</h3>
+						<p>Notarise the cryptographic hash of the encrypted file on the Ethereum blockchain. This creates a record that recipients can use to check whether the file has changed since notarisation.</p>
+					</div>
+				</div>
+		
+				<h2>Accessing</h2>
+				<p>Check the integrity of shared geospatial data by comparing the encrypted file's hash with the corresponding blockchain record, then decrypt and display the dataset at your permitted level of detail.</p>
+		
+				<div class="flex-container">
+					<div class="flex-item">
+						<div class="icon"><i class="icon ion-android-checkmark-circle"></i></div>
+						<h3>Verify</h3>
+						<p>Verify the integrity of an encrypted dataset by comparing its cryptographic hash with the previously notarised value. A matching hash indicates that the file has not changed since notarisation.</p>
+					</div>
+					<div class="flex-item">
+						<div class="icon"><i class="icon ion-unlocked"></i></div>
+						<h3>Decrypt</h3>
+						<p>Decrypt the geospatial dataset using the appropriate passphrase. Access the level of spatial detail corresponding to the passphrase you have been given.</p>
+					</div>
+					<div class="flex-item">
+						<div class="icon"><i class="icon ion-android-globe"></i></div>
+						<h3>Display</h3>
+						<p>Display the decrypted geospatial dataset directly in QGIS. View the original dataset or a masked or binned representation, depending on your access privileges.</p>
+					</div>
+				</div>
+			</div>
+			
+			<h6>
+				Rate the plugin on its Github <a href="https://github.com/sharmapn/MapSafe-QGIS-plugin" target="_blank">repo</a>   if you like!
+			</h6>
+
+			<div class="footer">
+				<p2><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made using <i class="icon-heart" aria-hidden="true"></i> <a href="https://colorlib.com" color="white" target="_blank">Colorlib.com</a>
+						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
+			</div>
+        
+	  </div>
+
+	  
+			
+	
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.js"></script>
+
+
+	<script>
+        document.getElementById("my-ele").click();
+		document.getElementById("my-ele2").click();  
+    </script>
+
+
+  </body>
+</html>

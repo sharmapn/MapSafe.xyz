@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anonymise | MapSafe QGIS Plugin</title>
+<link rel="icon" href="images/icon.png">
+
+<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -8,87 +15,84 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-T3F5J4K9');</script>
 <!-- End Google Tag Manager -->
-  	<title>MapSafe QGIS Plugin</title>
-	<link rel="icon" type="image/x-icon" href="images/icon.png">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+:root{--green:#287842;--ink:#243329;--muted:#56655d;--line:#dce5df;--paper:#fff;--soft:#f4f7f4;--header-height:68px;--side-width:226px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--header-height) + 24px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:inherit;line-height:1.7;font-size:1rem}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #91c79e;outline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.025em;font-weight:650;margin:0}
+h1{font-size:clamp(2rem,3.2vw,2.8rem);margin:0 0 1.2rem}
+h2{font-size:clamp(1.45rem,2.4vw,1.85rem);margin:0 0 1rem}
+h3{font-size:1.18rem}
+p{margin:0 0 1rem;line-height:1.75;overflow-wrap:anywhere}p:last-child{margin-bottom:0}
+img{max-width:100%;height:auto}
+.skip-link{position:fixed;top:-100px;left:1rem;padding:.65rem 1rem;background:#fff;color:#1e6635;z-index:100}.skip-link:focus{top:1rem}
+.docs-header{position:sticky;top:0;z-index:20;min-height:var(--header-height);padding:.65rem clamp(1rem,3vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);background:var(--paper)}
+.brand{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;min-width:0;font-weight:650}
+.brand img{display:block;width:156px;max-width:42vw;background:white;border-radius:4px;padding:2px 5px}
+.brand-title{font-size:.95rem;line-height:1.25}.header-links{display:flex;gap:1.15rem;align-items:center;font-size:.9rem;white-space:nowrap}.header-links a{color:inherit;text-decoration:none}
+.docs-shell{display:grid;grid-template-columns:var(--side-width) minmax(0,1fr);max-width:1600px;margin:0 auto;align-items:start}
+.sidebar{position:sticky;top:var(--header-height);max-height:calc(100dvh - var(--header-height));overflow-y:auto;background:var(--soft);border-right:1px solid var(--line);padding:1.5rem 1rem}
+#docs-menu summary{display:none}#docs-menu nav{display:grid;gap:.16rem}.nav-label{font-size:.75rem;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:1.2rem .7rem .25rem}.nav-label:first-child{margin-top:0}
+.sidebar a{display:block;padding:.36rem .7rem;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.94rem}.sidebar .nav-child{padding-left:1.25rem}.sidebar a:hover{background:#e8efe9}.sidebar a.current{color:var(--green);background:#e2efe5;font-weight:650}
+.docs-main{min-width:0;padding:clamp(1.5rem,3vw,3rem);max-width:1080px;width:100%;margin:0 auto}
+.breadcrumb{font-size:.83rem;color:var(--muted);margin-bottom:1.1rem}
+.lead-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin:1.4rem 0 0}
+.action{display:inline-block;text-decoration:none;border:1px solid var(--green);padding:.55rem .9rem;border-radius:5px;color:var(--green);font-size:.94rem;font-weight:600}.action.primary{background:var(--green);color:white}.action:hover{text-decoration:underline}
+section{margin:0 0 2.5rem;scroll-margin-top:1rem}
+.doc-section{padding-top:1.6rem;border-top:1px solid var(--line)}
+.workflow{container-type:inline-size;margin-top:1.15rem}
+.workflow-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:stretch}
+.workflow-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:9px;padding:1.15rem;background:var(--paper);text-align:left;scroll-margin-top:1rem}
+.step-heading{display:flex;gap:.75rem;align-items:center;margin-bottom:.9rem}.step-icon{font-size:1.55rem;line-height:1;display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:8px;background:#eaf4ec;color:var(--green)}.step-label{display:block;color:var(--muted);font-size:.73rem;text-transform:uppercase;letter-spacing:.055em;font-weight:650;margin-bottom:.2rem}
+.workflow-card p{font-size:.95rem;line-height:1.65;flex:1}.step-link{margin-top:auto;padding-top:.35rem;font-size:.87rem;font-weight:600;display:inline-block}
+@container (min-width:660px){.workflow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+figure{margin:0;min-width:0}.video-wrap{width:100%;max-width:860px;aspect-ratio:16/9;background:#edf2ee;overflow:hidden;border:1px solid var(--line);border-radius:8px}.video-wrap iframe{display:block;width:100%;height:100%;border:0}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
+.methodology img{display:block;width:100%;max-width:880px;object-fit:contain;border:1px solid var(--line);border-radius:8px;padding:1rem;background:white}
+.toc{display:none}
+.docs-footer{padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}.docs-footer p{line-height:1.6}
+@media(max-width:900px){.docs-shell{display:block}.sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:.7rem 1.25rem}#docs-menu summary{display:list-item;cursor:pointer;font-weight:650;color:var(--green);padding:.3rem 0}#docs-menu nav{padding:.75rem 0}.docs-main{padding:1.5rem clamp(1rem,4vw,2rem)}}
+@media(max-width:560px){:root{--header-height:62px}.brand{gap:.5rem}.brand img{width:108px}.brand-title{font-size:.8rem}.header-links{gap:.5rem;font-size:.8rem}.header-links a:last-child{display:none}.docs-header{padding:.65rem .8rem}.workflow-card{padding:1rem}section{margin-bottom:2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
-		
-		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-		<link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
+/* Material-inspired documentation: green top bar, two navigation areas, readable content. */
+:root{--side-width:218px;--green:#287842}
+.docs-header{background:#287842;color:white;border-color:#287842;box-shadow:0 2px 6px #0001}.brand-title{font-size:1rem}
+.sidebar{background:#fff}.docs-main{max-width:1000px}.workflow-card{border-radius:5px}.step-icon{border-radius:5px}
+@media(min-width:1350px){.docs-shell{grid-template-columns:var(--side-width) minmax(0,1fr) 190px}.toc{display:block;position:sticky;top:calc(var(--header-height) + 1.4rem);border-left:1px solid var(--line);padding:.25rem 1rem;max-height:calc(100vh - 110px);overflow:auto}.toc-title{font-size:.78rem;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:var(--muted);margin:0 0 .65rem}.toc a{display:block;padding:.24rem 0;text-decoration:none;color:var(--muted);font-size:.83rem}.toc a:hover{color:var(--green)}.toc-child{padding-left:.65rem!important}}
+/* Detailed guide pages: scoped typography, responsive screenshots and section navigation. */
+.guide-content{min-width:0;overflow-wrap:anywhere}
+.guide-content h2{margin:2.1rem 0 1rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.guide-content h3{font-size:1.22rem;margin:1.6rem 0 .75rem}
+.guide-content h4,.guide-content h5{font-size:1.06rem;margin:1.3rem 0 .65rem}
+.guide-content p{line-height:1.78;margin:0 0 1rem}
+.guide-content ul,.guide-content ol{padding-left:1.5rem;margin:.6rem 0 1.2rem}
+.guide-content li{padding:.15rem 0;line-height:1.7}
+.guide-content img{display:block;max-width:100%!important;width:auto!important;height:auto!important;object-fit:contain;border:1px solid var(--line);border-radius:5px;margin:1rem 0;padding:.25rem;background:#fff}
+.guide-content .image{margin:1.2rem 0 1.5rem;width:100%}
+.guide-content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em;padding:.1rem .3rem;background:#edf4ee;border-radius:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+.guide-content pre{padding:1rem;border:1px solid var(--line);background:#f5f8f5;border-radius:5px;overflow:auto}
+.guide-content pre code{padding:0;background:none;white-space:pre}
+.guide-content ul.a{list-style-type:circle}.guide-content ul.b{list-style-type:square}.guide-content ol.c{list-style-type:upper-roman}.guide-content ol.d{list-style-type:lower-alpha}
+.guide-content h6{font-size:1rem;font-weight:400;margin:.7rem 0 1.5rem;line-height:1.7}
+.guide-content .anchor{scroll-margin-top:1rem}
+.guide-pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0;border-top:1px solid var(--line);margin-top:2rem}
+.guide-pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:.6rem .9rem;font-weight:600;font-size:.92rem}
+.guide-pager a:hover{background:var(--soft)}
+.guide-note{padding:1rem 1.2rem;background:#f3f7f3;border-left:3px solid var(--green);margin:1.4rem 0;border-radius:3px}
+</style>
+</head>
+<body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3F5J4K9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-		
-		<div class="wrapper d-flex align-items-stretch">
-			<nav id="sidebar">
-				<div class="custom-menu">
-					<button type="button" id="sidebarCollapse" class="btn btn-primary">
-	          <i class="fa fa-bars"></i>
-	          <span class="sr-only">Toggle Menu</span>
-	        </button>
-        </div>
-				<div class="p-4 pt-5">
-		  		<h1><a href="index.html" class="logo">MapSafe</a></h1>
-	        <ul class="list-unstyled components mb-5">
-	          
-			  <li>
-	              <a href="index.html">Home</a>
-	          </li>
-
-			  <li>
-	              <a href="gettingstarted.html">Getting Started</a>
-	          </li>
-
-			  <li class="active">
-	            <a id="my-ele" href="#homeSubmenu" data-toggle="collapse" aria-expanded="true" class="dropdown-toggle">Safeguard</a>
-	            <ul class="collapse list-unstyled" id="homeSubmenu">
-                <li>
-                    <a href="anonymise.html">Anonymise</a>
-                </li>
-                <li>
-                    <a href="encrypt.html">Encrypt</a>
-                </li>
-                <li>
-                    <a href="notarise.html">Notarise</a>
-                </li>
-	            </ul>
-	          </li>
-	          
-	          <li>
-              <a id="my-ele2" href="#pageSubmenu" data-toggle="collapse" aria-expanded="true" class="dropdown-toggle">Verification</a>
-              <ul class="collapse list-unstyled" id="pageSubmenu">
-                <li>
-                    <a href="verify.html">Verify</a>
-                </li>
-                <li>
-                    <a href="decrypt.html">Decrypt</a>
-                </li>                
-              </ul>
-	          </li>
-			  <li>
-	              <a href="shield.html">Shield Passphrase</a>
-	          </li>	          
-	          <li>
-              <a href="contact.html">Contact</a>
-	          </li>
-	        </ul>
-
-	        
-
-	        
-
-	      </div>
-    	</nav>
-
-        <!-- Page Content  -->
-      <div id="content" class="p-4 p-md-5 pt-5">
-
-        <!-- Encryption -->
-		<h3 class="title w-100">Anonymising</h2> 
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="docs-header"><a class="brand" href="index.html"><img src="images/mapsafe_logo_name.png" alt="MapSafe"><span class="brand-title">QGIS Plugin<br>Documentation</span></a><nav class="header-links" aria-label="External links"><a href="https://github.com/sharmapn/MapSafe-QGIS-plugin" target="_blank" rel="noopener">GitHub</a><a href="https://mapsafe.xyz/">MapSafe website</a></nav></header>
+<div class="docs-shell"><aside class="sidebar"><details id="docs-menu" open><summary>Documentation menu</summary><nav aria-label="Documentation"><div class="nav-label">Documentation</div><a href="index.html">Overview</a><a href="gettingstarted.html">Getting Started</a><div class="nav-label">Safeguarding</div><a class="nav-child current" aria-current="page" href="anonymise.html">Anonymise</a><a class="nav-child" href="encrypt.html">Encrypt</a><a class="nav-child" href="notarise.html">Notarise</a><div class="nav-label">Accessing</div><a class="nav-child" href="verify.html">Verify</a><a class="nav-child" href="decrypt.html">Decrypt</a><a class="nav-child" href="decrypt.html#display">Display</a><div class="nav-label">Resources</div><a href="shield.html">Shield Passphrase</a><a href="contact.html">Contact</a><a href="https://github.com/sharmapn/MapSafe-QGIS-plugin" target="_blank" rel="noopener">GitHub repository</a></nav></details></aside><main class="docs-main" id="main-content"><div class="breadcrumb"><a href="index.html">Documentation</a> / Safeguarding / Anonymise</div><h1 id="guide-top">Anonymise</h1><div class="guide-content"><!-- Encryption -->
+		 
 
 			<p> Mapsafe plugin offers halo masking and hexabining to anonymise geospatial datasets. <br>
 			  The <b>Annonymise</b> tab permits these tasks after the geospatial file is loaded into QGIS from the file system:
@@ -101,24 +105,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		  <!-- Each of these techniques is described below. </p>  -->
          
 
-          <h3 id="masking">Geographic masking</h3>
+          <h2 id="masking">Geographic masking</h2>
 					<p>Geographic masks are a set of techniques that alter the location of points in a map to protect privacy without overly affecting any spatial patterns. In other words, <i>geographic masks allow researchers to publish useful maps of approximate locations, without exposing sensitive data or violating anyone's privacy</i>. Of course, this is a trade-off: with more masking comes more privacy, but this privacy comes as the cost of <i>information loss</i>. If we apply too much masking to our data, the end result may not resemble the original data whatsoever. While the balance between privacy and information loss can be tricky, its best to air on the side of privacy.</p>
 				
-					<p> Mapsafe uses the <a href="https://maskmy.xyz/" target="_blank"<font color="blue">Maskmy.XYZ</font> </a> tool for masking. The tool performs donut masking, which is a funny term for a simple concept: moving each point randomly between a minimum and maximum distance. 
+					<p> Mapsafe uses the <a href="https://maskmy.xyz/" target="_blank">Maskmy.XYZ </a> tool for masking. The tool performs donut masking, which is a funny term for a simple concept: moving each point randomly between a minimum and maximum distance. 
 					<br>
-					A more comprehensive explanation of the masking feature can be found on this <a href="https://onlinelibrary.wiley.com/doi/10.1111/tgis.12606" target="_blank" <font color="blue">document.</font> </a> </p>
+					A more comprehensive explanation of the masking feature can be found on this <a href="https://onlinelibrary.wiley.com/doi/10.1111/tgis.12606" target="_blank">document. </a> </p>
 
           <img src="https://maskmy.xyz/images/donutmasking.PNG" alt="Donut masking" style="width:600px;height:290px;">
-          <br><br>
+          
 
-
-		  <h4 id="spruillsmeasure"> Spruill's Measure </h4>
+<h3 id="spruillsmeasure"> Spruill's Measure </h3>
 
 			<p>Our privacy rating is an approximate measure of the likelihood that your data could be re-identified by an external party. 
 			Ensuring privacy requires masked locations to be further from the original points, whereas maintaining utility entails the opposite. 
 			To this end, we assist users in determining whether their chosen minimum and maximum boundaries are adequate in preventing the locations 
 			from being vulnerable to re-identification. The <b>Spruill's measure</b> yields a privacy rating based on the percentage of masked 
-			points that are closer to any of the original points (refer to this <a href="https://www.academia.edu/download/44314891/Geographically_masking_health_data_to_pr20160401-7271-i9c9r4.pdf" target="_blank"<font color="blue">paper</font></a>). 
+			points that are closer to any of the original points (refer to this <a href="https://www.academia.edu/download/44314891/Geographically_masking_health_data_to_pr20160401-7271-i9c9r4.pdf" target="_blank">paper</a>). 
 			This measure is adapted from Spruill's measure, but inverted to represent a privacy rating instead of a disclosure risk rating. 
 			
 			<p>  According to Armstrong et al. (1999), Spruill's measure is defined as follows:
@@ -136,12 +139,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<p> Therefore, for each dataset, a user would normally make multiple masking attempts using the Privacy Rating, to finally determine the best minimum and maximum boundaries based on the user's requirement. 
 				In this regard, Ema can keep adjusting the boundaries until a reasonable rating is achieved. 
 
-			<p>This measure was adopted in the (<a href="https://www.maskmy.xyz" target="_blank"<font color="blue">https://www.MaskMy.xyz web application</font></a>) to assist users in donut masking. 
-			For the same purpose, (<a href="https://www.mapsafe.xyz" target="_blank"<font color="blue">https://www.MapSafe.xyz web application</font></a>) also uses this feature. Once masked, the layers can be saved using the <b>Save</b> button. 
+			<p>This measure was adopted in the (<a href="https://www.maskmy.xyz" target="_blank">https://www.MaskMy.xyz web application</a>) to assist users in donut masking. 
+			For the same purpose, (<a href="https://www.mapsafe.xyz" target="_blank">https://www.MapSafe.xyz web application</a>) also uses this feature. Once masked, the layers can be saved using the <b>Save</b> button. 
 
-		 <br><br>
+		 
 
-		  <h4>Halo masking</h4>	
+<h3 id="halo-masking">Halo masking</h3>	
 
 		  	<p>The first step in the geoprivacy plugin performs geographical masking to create masked representations of the
 			original geographic dataset. The resulting datasets are shared with trusted users at different levels, to give them an
@@ -153,19 +156,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<p>After uploading their confidential point-based geospatial dataset in QGIS, users define the following two parameters to transform point data: 
 			(a) Minimum and (b) maximum masking distance. These two parameters are used to transform each point data to a specific distance at a random angle.
 			Then also specify if they want to perform an additional level of masking.
-			<br><br> 
+			
 
-
-		  The three levels of masked datasets correlate with the following types of users:
+The three levels of masked datasets correlate with the following types of users:
 		    <ul>
-				<li> Trusted users who can have access to the original geographic dataset.</a></li>
-				<li> Semi-trusted users who are trusted to some extent who need to see only approximate locations in the map.</a></li>
-				<li> Untrusted users who are not trusted and should only see a heavily mask map.</a></li>
+				<li> Trusted users who can have access to the original geographic dataset.</li>
+				<li> Semi-trusted users who are trusted to some extent who need to see only approximate locations in the map.</li>
+				<li> Untrusted users who are not trusted and should only see a heavily mask map.</li>
 			</ul>		
 			<br>
 
 		  	<div > <!-- class="image text-center w-100" -->
-				<img class="img-responsive thumbnail" src="images/masking_guide.png">
+				<img class="img-responsive thumbnail" src="images/masking_guide.png" alt="masking guide">
 			</div>
 			<br>
 
@@ -174,43 +176,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			is masked using the parameters provided by the user, while for the third level of masking, the same parameters are used, 
 			but increased by a certain constant. Using these masks not only provides stronger privacy protection but also produce
 			results that are more like the original data than previous generations of geographic masks.
-			<br> <br>
+			
 
-			<div>
-				<img class="img-responsive thumbnail" src="images/masking_levels.png" style="width:900px;height:750px;">
+<div>
+				<img class="img-responsive thumbnail" src="images/masking_levels.png" style="width:900px;height:750px;" alt="masking levels">
 			</div>
 
 
-			<br><br>
-			<h3 id="hexabinning">Hexagonal binning</h3>
+			
+
+<h2 id="hexabinning">Hexagonal binning</h2>
 			
 			<p>Hexagonal binning (hexbinning) is the other option for anonymising geospatial datasets in the MapSafe plugin. 
 			 This feature permits visualising the density of points and can be used instead of donut masking. 
-			 Geographic points are aggregated into hexagonal cells using Uber's <a href="https://github.com/uber/h3-py/" target="_blank"<font color="blue">h3-py library</font> </a> 
+			 Geographic points are aggregated into hexagonal cells using Uber's <a href="https://github.com/uber/h3-py/" target="_blank">h3-py library </a> 
              Hexagons with more points are represented by darker cells, while those with fewer points are represented by lighter cells. 
 			 Users can choose the spatial resolution (i.e., the Uber H3 spatial indexing level) along with the buffer radius for encoding.
              The buffer radius (in KM) allows specification of how far the coverage of the binning should span. </p>
 
-			<br> <br>
+			
 
-          <img src="https://mapsafe.xyz/images/binning_guide.png" alt="Hexagonal Binning" style="width:600px;height:290px;"> <br>
+<img src="https://mapsafe.xyz/images/binning_guide.png" alt="Hexagonal Binning" style="width:600px;height:290px;"> <br>
           <p>(Image acquired from https://www.kontur.io/blog/why-we-use-h3/) </p>
-          <br><br>
+          
 
-		  <h4 id="hexabinning">Hexagonal Binning using the MapSafe Plugin</h4>
+<h3 id="hexabinning-plugin">Hexagonal Binning using the MapSafe Plugin</h3>
 
 			<p>A suitable resolution must be chosen to balance privacy and utility depending on the area depicted in the dataset. 
 			Large hexagons (lower resolution) would show many distant locations in the same cell, whereas small 
-			hexagons (higher resolution) might show results that are too sparse to cover the entire area (refer to this <a href="https://geography.wisc.edu/geods/wp-content/uploads/sites/28/2022/05/2021_TGIS_FederatedLearning.pdf" target="_blank"<font color="blue">paper</font></a>). 
+			hexagons (higher resolution) might show results that are too sparse to cover the entire area (refer to this <a href="https://geography.wisc.edu/geods/wp-content/uploads/sites/28/2022/05/2021_TGIS_FederatedLearning.pdf" target="_blank">paper</a>). 
 			Therefore, a resolution needs to be chosen that covers the entire area (i.e., dense representations) and 
 			contains a small cell size (i.e., preserving location details) to better balance the trade-off between 
-			spatial coverage and location details than other H3 indexing levels (<a href="https://geography.wisc.edu/geods/wp-content/uploads/sites/28/2022/05/2021_TGIS_FederatedLearning.pdf" target="_blank"<font color="blue">paper</font></a>). 
+			spatial coverage and location details than other H3 indexing levels (<a href="https://geography.wisc.edu/geods/wp-content/uploads/sites/28/2022/05/2021_TGIS_FederatedLearning.pdf" target="_blank">paper</a>). 
 			Ema chooses a resolution of 7 (the level of a small city) for the all_clusters_kamloops dataset 
 			and the results are shown in Figure below. The hexagonal binning process of generating hexabins and displaying them is instantaneous. 
-			<br><br>
+			
 
-		  	<div >  <!-- style="width:500px;height:600px;" -->
-				<img class="img-responsive thumbnail" src="images/binning_guide.png">
+<div >  <!-- style="width:500px;height:600px;" -->
+				<img class="img-responsive thumbnail" src="images/binning_guide.png" alt="binning guide">
 			</div>
 
 			<br>
@@ -218,45 +221,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			These two layers cater for different user trust levels, as in the masking scheme. These layers also contain the counts.
 			<ul>
 				<li><a href="#firstlayer"> one with the user-provided resolution, and</a></li>
-				<li><a href="#second;ayer"> the other with one extra binning resolution</a></li>
+				<li><a href="#secondlayer"> the other with one extra binning resolution</a></li>
 			</ul>
 
 			<br>
-			The first generated layer is for the binning resolution
-			<br><br>
-
-			<div >
-				<img class="img-responsive thumbnail" src="images/binning7.png" style="width:800px;height:620px;">
-			</div>
-
-			<br><br>
+			<h2 id="firstlayer">The first generated layer is for the binning resolution</h2>
 			
-			The other generated layer contains one extra binning resolution
-			<br><br>
 
-			<div >
-				<img class="img-responsive thumbnail" src="images/binning6.png" style="width:800px;height:620px;">
+<div >
+				<img class="img-responsive thumbnail" src="images/binning7.png" style="width:800px;height:620px;" alt="binning7">
 			</div>
 
-			<br><br><br>
-			<div class="footer">
-	        	<p2><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-						  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made using <i class="icon-heart" aria-hidden="true"></i> <a href="https://colorlib.com" color="white" target="_blank">Colorlib.com</a>
-						  <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-	        </div>
+			
 
+<h2 id="secondlayer">The other generated layer contains one extra binning resolution</h2>
+			
 
-	  </div>
-
-    <script src="js/jquery.min.js"></script>
-    <script src="js/popper.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/main.js"></script>
-
-	<script>
-        document.getElementById("my-ele").click();
-		document.getElementById("my-ele2").click();  
-    </script>
-
-  </body>
+<div >
+				<img class="img-responsive thumbnail" src="images/binning6.png" style="width:800px;height:620px;" alt="binning6">
+			</div></div><nav class="guide-pager" aria-label="Previous and next documentation pages"><a href="gettingstarted.html">← Getting Started</a><a href="encrypt.html">Encrypt →</a></nav><footer class="docs-footer"><p>Rate the plugin on its Github <a href="https://github.com/sharmapn/MapSafe-QGIS-plugin" target="_blank" rel="noopener">repo</a> if you like!</p><p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made using <i class="icon-heart" aria-hidden="true"></i> <a href="https://colorlib.com" color="white" target="_blank">Colorlib.com</a>
+						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p></footer></main><aside class="toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><a href="#guide-top">Anonymise</a><a href="#masking">Geographic masking</a><a class="toc-child" href="#spruillsmeasure">Spruill's Measure</a><a class="toc-child" href="#halo-masking">Halo masking</a><a href="#hexabinning">Hexagonal binning</a><a class="toc-child" href="#hexabinning-plugin">Hexagonal Binning using the MapSafe Plugin</a><a href="#firstlayer">The first generated layer is for the binning resolution</a><a href="#secondlayer">The other generated layer contains one extra binning resolution</a></nav></aside></div>
+<script>
+(function(){var menu=document.getElementById('docs-menu');var mq=window.matchMedia('(max-width: 900px)');function layout(){menu.open=!mq.matches}layout();if(mq.addEventListener){mq.addEventListener('change',layout)}else{mq.addListener(layout)}})();
+</script>
+</body>
 </html>
