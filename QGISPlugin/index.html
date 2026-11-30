@@ -148,25 +148,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<div class="row">
 				<div class="column" >
 						<p>
-							MapSafe QGIS plugin offers location privacy mechanisms for users to protect 
-							their datasets before publishing or putting them on maps.
+							Use the MapSafe QGIS plugin to protect sensitive geospatial datasets before publishing or displaying them on maps.
 
-							The plugin leverages all these security functions 
-							in a workflow to offer a complete geoprivacy approach from their familiar desktop application. 
+							Combine location privacy, access control and data integrity mechanisms within a single workflow in your familiar QGIS desktop environment. 
 
 						</p>
 						<p>
 							
-							Users can first use donut masking or hexagonal binning to obfuscate coordinates, provisioning access to data at lower levels of accuracy. 
-							The resulting datasets, having different levels of detail are then protected using symmetric key encryption, while the passphrase 
-							itself is protected using public key encryption. permitting only intended parties to decrypt it. Finally, to complete the security process, 
-							the final encrypted volume's filename and hash value are notarised on the blockchain as a public record. 
+							Anonymise sensitive locations using donut masking or hexagonal binning to create datasets with different levels of spatial detail.
+							Encrypt the resulting datasets using symmetric-key encryption, and protect the passphrase using public-key encryption so that only intended recipients can decrypt it.
+							Notarise the final encrypted volume's filename and cryptographic hash on the blockchain as a public record. 
 							<br> <br>
 
-							Data recipients can use the notarised record to verify the encrypted volume's originality and the original dataset therein, 
-							before decrypting and accessing it. 
-							The plugin aims to solve geoprivacy challenges, not currently addressed in other desktop GIS software, by combining security functions 
-							into a single workflow and graphical environment in QGIS. 
+							As a data recipient, verify the integrity of the encrypted volume against the notarised record before decrypting and displaying the dataset at your permitted level of detail.
+							The plugin brings these complementary security functions together in a single graphical workflow within QGIS. 
 
 						</p>
 						<p>
@@ -174,7 +169,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 							The ``MapSafe: A complete tool for achieving geospatial data sovereignty''  
 							<a href="https://onlinelibrary.wiley.com/doi/10.1111/tgis.13094" target="_blank">paper</a> describes how the tool
 							offers a complete approach for sovereign data owners to safeguard sensitive geospatial data by anonymising, encrypting, and notarising it.
-							This QGIS plugin replicates the funcationality within QGIS for a reliable geoprivacy tool for desktop applications.
+							The QGIS plugin brings this functionality into the desktop GIS environment.
 						</p>
 						
 						
@@ -184,7 +179,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 				<div class="column" >
 					<iframe width="600" height="350"
 						src="https://www.youtube.com/embed/gq4wX3kMTfE?autoplay=0">
-						<p>This video shows how to safeguard and verify your dataset, from start to finish!</p> 
+						<p>Watch how to safeguard and access a geospatial dataset using the MapSafe QGIS plugin.</p> 
 					</iframe>
 				</div>
 			</div>	
@@ -313,14 +308,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 						<div class="col-md-7">
 							<div class="block">
 								<div class="section-title">
-									<h2>About Mapsafe</h2>
-									<p> MapSafe completely safeguards sensitive geospatial datasets using obfuscation, encryption, and notarisation. 
-						These functions are implemented within the browser using popular open source JavaScript libraries without 
-						ever requiring users to install or download any software. 
+									<h2>About MapSafe</h2>
+									<p> Safeguard sensitive geospatial datasets using three complementary techniques: anonymise, encrypt and notarise.
+						The browser-based MapSafe tool implements these functions using open-source JavaScript libraries without requiring software installation. The QGIS plugin brings the corresponding workflow into QGIS. 
 						</p>
 								</div>
-								<p>Whether you're a GIS expert, a GIS researcher, or a newbie, if you need to safeguard your geospatial data but aren't quite sure how, 
-						MapSafe makes your life easier and brings previously cumbersome geospatial data safeguarding methods into reach. </p>
+								<p>Whether you are a GIS professional, researcher or new to GIS, use MapSafe to safeguard and share sensitive geospatial data through an integrated workflow. </p>
 							</div>
 						</div><!-- .col-md-7 close -->
 						<div class="col-md-5">
@@ -337,44 +330,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<div class="container">
 				
 				<h2>Safeguarding</h2>
-				<p>MapSafe uses three techniques to completely safeguard sensitive geospatial datasets. These techniques are carried out in a sequential order.</p>
+				<p>Protect sensitive geospatial information before sharing it using three complementary techniques in sequence. Together, they address location privacy, access control and data integrity.</p>
 		
 				<div class="flex-container">
 					<div class="flex-item">
 						<div class="icon"><i class="icon ion-android-pin"></i></div>
-						<h3>Anonymisation</h3>
-						<p>MapSafe first allows users to use donut masking or hexagonal binning functions to anonymise coordinates. This allows users to share maps with approximate locations without overly affecting any spatial patterns, while preventing exposing sensitive data or violating anyone's privacy.</p>
+						<h3>Anonymise</h3>
+						<p>Reduce the risk of revealing sensitive locations using donut masking or hexagonal binning (spatial aggregation). Obscure precise locations while retaining useful spatial patterns where possible.</p>
 					</div>
 					<div class="flex-item">
 						<div class="icon"><i class="icon ion-ios-locked"></i></div>
-						<h3>Encryption</h3>
-						<p>The anonymised geospatial dataset is further protected using encryption where the original data is transformed into a form unrecoverable by an adversary. MapSafe uses the PyCryptodome AES Python library which is native to the Operating System, delievering faster speed.</p>
+						<h3>Encrypt</h3>
+						<p>Encrypt your geospatial datasets using AES encryption through the PyCryptodome Python library. Control access to different levels of spatial detail by sharing the appropriate passphrases.</p>
 					</div>
 					<div class="flex-item">
 						<div class="icon"><i class="icon ion-ribbon-b"></i></div>
-						<h3>Notarisation</h3>
-						<p>Finally, MapSafe generates a hash value of the encrypted anonymised geospatial data and notarises it as a public record on the tamper-proof Ethereum blockchain. This approach guarantees that the digital signature remains unchanged and can be used for verification of encrypted datasets.</p>
+						<h3>Notarise</h3>
+						<p>Notarise the cryptographic hash of the encrypted file on the Ethereum blockchain. This creates a record that recipients can use to check whether the file has changed since notarisation.</p>
 					</div>
 				</div>
 		
-				<h2>Access</h2>
-				<p>The verification process compares the before and after hash values of the encrypted file, after which the user can proceed with the decryption and display of the dataset.</p>
+				<h2>Accessing</h2>
+				<p>Check the integrity of shared geospatial data by comparing the encrypted file's hash with the corresponding blockchain record, then decrypt and display the dataset at your permitted level of detail.</p>
 		
 				<div class="flex-container">
 					<div class="flex-item">
 						<div class="icon"><i class="icon ion-android-checkmark-circle"></i></div>
-						<h3>Verification</h3>
-						<p>The data receipient party loads the encrypted data, while MapSafe generates a hash value for verification against the hash stored in the blockchain. Matching values signify the volume has not been tampered with, and the user can then proceed with decryption.</p>
+						<h3>Verify</h3>
+						<p>Verify the integrity of an encrypted dataset by comparing its cryptographic hash with the previously notarised value. A matching hash indicates that the file has not changed since notarisation.</p>
 					</div>
 					<div class="flex-item">
 						<div class="icon"><i class="icon ion-unlocked"></i></div>
-						<h3>Decryption</h3>
-						<p>Decryption uses the encryption key to transform the encrypted data back into the original form. Based on the recipient's privilege, a passphrase of certain length will be shared using which the user decrypts to a certain encrypted level, containing different representations of the original dataset.</p>
+						<h3>Decrypt</h3>
+						<p>Decrypt the geospatial dataset using the appropriate passphrase. Access the level of spatial detail corresponding to the passphrase you have been given.</p>
 					</div>
 					<div class="flex-item">
 						<div class="icon"><i class="icon ion-android-globe"></i></div>
 						<h3>Display</h3>
-						<p>In the final step, the geospatial dataset of different resolutions is displayed. Based on their privilege, users will see either the original or a masked representation of the original dataset.</p>
+						<p>Display the decrypted geospatial dataset directly in QGIS. View the original dataset or a masked or binned representation, depending on your access privileges.</p>
 					</div>
 				</div>
 			</div>
