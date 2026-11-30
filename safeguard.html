@@ -471,18 +471,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 							});
 
 							//The Map!
+							// var map = new ol.Map({
+							// 	target: 'map',
+							// 	layers: [
+							// 		new ol.layer.Tile({
+							// 			source: new ol.source.XYZ({
+							// 				url:'https://basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png',
+							// 			})
+							// 		})
+							// 	],
+							// 	view: new ol.View({
+							// 		center: ol.proj.fromLonLat([-100, 45]), zoom: 3, maxZoom: 13
+							// 	})
+							// });
+
+							//new map with key
 							var map = new ol.Map({
-								target: 'map',
-								layers: [
-									new ol.layer.Tile({
-										source: new ol.source.XYZ({
-											url:'https://basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png',
-										})
-									})
-								],
-								view: new ol.View({
-									center: ol.proj.fromLonLat([-100, 45]), zoom: 3, maxZoom: 13
-								})
+							    target: 'map',
+							    layers: [
+							        new ol.layer.Tile({
+							            source: new ol.source.XYZ({
+							                url: 'https://basemaps.cartocdn.com/rastertiles/light_nolabels/{z}/{x}/{y}.png?key=cb1_5ibp_1_011a31d403e7fed903d156da',
+							                attributions: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © <a href="https://carto.com/">CARTO</a>'
+							            })
+							        })
+							    ],
+							    view: new ol.View({
+							        center: ol.proj.fromLonLat([-100, 45]),
+							        zoom: 3,
+							        maxZoom: 13
+							    })
 							});
 
 							//Download button, defines the options for shpwrite and then triggers the download. Also loads the citation page upon click
