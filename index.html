@@ -153,7 +153,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="section-title">
           <a href="safeguard.html" target="_blank"><h2>SAFEGUARDING</h2></a>
           <p>
-            MapSafe combines three complementary techniques to help you protect sensitive geospatial information before sharing it.<br>
+            Protect sensitive geospatial information before sharing it using three complementary techniques.<br>
             Together, they address location privacy, access control and data integrity.
           </p>
         </div>
@@ -164,10 +164,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="col-lg-3">
         <div class="service-item">
           <i class="icon ion-android-pin"></i>
-          <h4>Geospatial Masking</h4>
+          <h4>Anonymise</h4>
           <p>
-            Reduce the risk of revealing sensitive locations through <b>geomasking</b> or <b>binning</b> (spatial aggregation).
-            These techniques obscure precise locations while aiming to retain useful spatial patterns in the data.
+            Reduce the risk of revealing sensitive locations using <b>geomasking</b> or <b>hexagonal binning</b> (spatial aggregation).
+            Obscure precise locations while retaining useful spatial patterns where possible.
           </p>
         </div>
       </div>
@@ -175,10 +175,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="col-lg-3">
         <div class="service-item">
           <i class="icon ion-ios-locked"></i>
-          <h4>Encryption</h4>
+          <h4>Encrypt</h4>
           <p>
-            Protect your geospatial datasets through <b>encryption</b> and restrict access using passphrases.
-            MapSafe uses the browser’s built-in Web Crypto API to encrypt data and supports sharing different levels of spatial detail.
+            <b>Encrypt</b> your geospatial datasets using the browser’s built-in Web Crypto API.
+            Control access to different levels of spatial detail by sharing the appropriate passphrases.
           </p>
         </div>
       </div>
@@ -186,9 +186,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="col-lg-3">
         <div class="service-item">
           <i class="icon ion-ribbon-b"></i>
-          <h4>Notarisation</h4>
+          <h4>Notarise</h4>
           <p>
-            MapSafe generates a cryptographic hash of the encrypted file and <b>notarises</b> it on the Ethereum blockchain.
+            <b>Notarise the cryptographic hash of the encrypted file</b> on the Ethereum blockchain.
             This creates a record that recipients can use to check whether the file has changed since notarisation.
           </p>
         </div>
@@ -253,10 +253,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="row">
       <div class="col-12 text-center">
         <div class="section-title">
-          <a href="verification.html" target="_blank"><h2>Verification</h2></a>
+          <a href="verification.html" target="_blank"><h2>Accessing</h2></a>
           <p>
-            MapSafe helps recipients check the integrity of shared geospatial data by comparing the encrypted file’s hash with the corresponding blockchain record,
-            before decrypting and viewing the dataset at their permitted level of detail.
+            Check the integrity of shared geospatial data by comparing the encrypted file’s hash with the corresponding blockchain record,
+            then decrypt and view the dataset at your permitted level of detail.
           </p>
         </div>
       </div>
@@ -266,9 +266,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="col-lg-3">
         <div class="service-item">
           <i class="icon ion-android-checkmark-circle"></i>
-          <h4>Verification</h4>
+          <h4>Verify</h4>
           <p>
-            When a recipient loads an encrypted dataset, MapSafe generates a cryptographic hash for <b>verification</b> against the previously notarised value.
+            <b>Verify</b> the integrity of an encrypted dataset by comparing its cryptographic hash with the previously notarised value.
             A matching hash indicates that the file has not changed since notarisation.
           </p>
         </div>
@@ -277,10 +277,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="col-lg-3">
         <div class="service-item">
           <i class="icon ion-unlocked"></i>
-          <h4>Decryption</h4>
+          <h4>Decrypt</h4>
           <p>
-            <b>Decryption</b> restores the data from its encrypted form using the appropriate passphrase.
-            Recipients can decrypt the level of spatial detail corresponding to the passphrase they have been given.
+            <b>Decrypt</b> the geospatial dataset using the appropriate passphrase.
+            Access the level of spatial detail corresponding to the passphrase you have been given.
           </p>
         </div>
       </div>
@@ -290,8 +290,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <i class="icon ion-android-globe"></i>
           <h4>Display</h4>
           <p>
-            View the decrypted geospatial dataset directly in your browser.
-            Depending on the level of access granted, recipients can view the original dataset or a masked representation.
+            Display the decrypted geospatial dataset directly in your browser.
+            View the original dataset or a masked or binned representation, depending on your access privileges.
           </p>
         </div>
       </div>
