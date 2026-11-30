@@ -96,6 +96,8 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
 .guide-content figcaption{margin-top:.65rem}
 .guide-content .workflow-grid{grid-template-columns:repeat(1,minmax(0,1fr))}
 @container (min-width:660px){.guide-content .workflow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-content .workflow-grid:has(>article:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.guide-content table{border-collapse:collapse;width:100%;margin:1.2rem 0 1.5rem;font-size:.92rem;table-layout:fixed}.guide-content th,.guide-content td{border:1px solid var(--line);padding:.7rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.guide-content th{background:var(--soft);font-weight:650}.guide-content tr:nth-child(even){background:#f9fbf9}@media(max-width:560px){.guide-content th,.guide-content td{font-size:.82rem;padding:.4rem}}
 </style>
 </head>
 <body>
@@ -112,7 +114,11 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
 
           
 
-          <h2 id="passphrase-levels">Passphrase lengths and access levels</h2><ul class="a">
+          <h2 id="nested-recovery">How the volume is recovered</h2>
+<p>The browser uses the reverse of the nested encryption process. It derives the key material from the appropriate passphrase terms and attempts authenticated AES-GCM decryption of the encrypted archive. For a multi-level volume, access to an inner representation requires opening the included outer archive and then the relevant inner archive.</p>
+<p>The recipient uses the passphrase prefixes, not an account identity or a mobile OpenPGP private key. A longer prefix includes the shorter terms. The levels must also have been included by the data owner at encryption time.</p>
+
+<h2 id="passphrase-levels">Passphrase lengths and access levels</h2><ul class="a">
             <li>The full 15 term passphrase is used to decrypt to the original dataset,</li>
             <li>10 terms of the full passphrase to decrypt the masked dataset, and </li>
             <li>5 terms of the full passphrase to decrypt the `more' masked dataset.</li>
@@ -125,7 +131,19 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
 
 A detailed description of the encryption and decryption processes are provided in this <a href="images/EncDecFlow.pdf" target="_blank"> 
           document </a></p>
-<h2 id="decrypt-volume">Decrypt and download the dataset</h2><p>Choose <strong>Fine</strong>, <strong>Medium</strong> or <strong>Coarse</strong> in the decryption step. Enter the appropriate 15-, 10- or 5-term passphrase respectively, then select <strong>Decrypt and Download Dataset</strong>. Continue to the Display Map step.</p><div class="lead-actions"><a class="action primary" href="verification.html">Open Accessing</a><a class="action" href="display.html">Next: Display</a></div></div><nav class="guide-pager" aria-label="Previous and next documentation pages"><a href="verify.html">← Verify</a><a href="display.html">Display →</a></nav><footer class="docs-footer"><p>MapSafe browser-based documentation. <a href="https://github.com/sharmapn/MapSafe.xyz">Source code on GitHub</a> · <a href="contact.html">Contact</a> · <a href="disclaimer.html">Disclaimer</a></p><p>Original browser guides used the <a href="https://themefisher.com/free-bootstrap-templates/" target="_blank" rel="noopener">Themefisher</a> Airspace template. Documentation layout follows the MapSafe QGIS development design.</p></footer></main><aside class="toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><a href="#guide-top">Decrypt</a><a href="#decryption">Decryption</a><a href="#passphrase-levels">Passphrase lengths and access levels</a><a href="#decrypt-volume">Decrypt and download the dataset</a></nav></aside></div>
+<h2 id="choose-level">Choose the intended representation</h2>
+<table><thead><tr><th scope="col">Level</th><th scope="col">Representation</th><th scope="col">Passphrase</th></tr></thead><tbody><tr><td>Fine (1)</td><td>Original dataset</td><td>All 15 terms</td></tr><tr><td>Medium (2)</td><td>Masked or binned dataset</td><td>First 10 terms</td></tr><tr><td>Coarse (3)</td><td>Further-masked or binned dataset</td><td>First 5 terms</td></tr></tbody></table>
+<p>Enter the exact terms in their original order. A coarse representation is not necessarily appropriate for every purpose, and a successful decryption does not grant authority to redistribute the result. The recovered content may be a zipped shapefile or binned GeoJSON depending on the representation.</p>
+
+<h2 id="decrypt-volume">Decrypt and download the dataset</h2><p>Choose <strong>Fine</strong>, <strong>Medium</strong> or <strong>Coarse</strong> in the decryption step. Enter the appropriate 15-, 10- or 5-term passphrase respectively, then select <strong>Decrypt and Download Dataset</strong>. Continue to the Display Map step.</p><h2 id="recovery-procedure">Recover the dataset</h2>
+<ol><li>Load the encrypted file and complete the required integrity comparison.</li><li>Select the appropriate Fine, Medium or Coarse radio option.</li><li>Enter the corresponding passphrase terms and select Decrypt and Download Dataset.</li><li>Retain the recovered output only in an appropriate protected location. Continue to Display Map when the operation succeeds.</li></ol>
+<h2 id="recovery-failures">If decryption fails</h2>
+<p>Confirm that the selected level was included and that the exact passphrase prefix is available. Contact the sender if the wrong release or terms were supplied. Do not expose the full passphrase unnecessarily. A missing or incorrect passphrase cannot be recovered from a blockchain hash.</p>
+<aside class="guide-note"><strong>Implementation security:</strong> The current source contains diagnostic passphrase logging and uses a non-cryptographic generator. These are issues requiring remediation and review before sensitive use; do not publish console output or test with confidential information.</aside>
+<p>Continue to <a href="display.html">Display</a> after successful recovery.</p>
+
+
+<div class="lead-actions"><a class="action primary" href="verification.html">Open Accessing</a><a class="action" href="display.html">Next: Display</a></div></div><nav class="guide-pager" aria-label="Previous and next documentation pages"><a href="verify.html">← Verify</a><a href="display.html">Display →</a></nav><footer class="docs-footer"><p>MapSafe browser-based documentation. <a href="https://github.com/sharmapn/MapSafe.xyz">Source code on GitHub</a> · <a href="contact.html">Contact</a> · <a href="disclaimer.html">Disclaimer</a></p><p>Original browser guides used the <a href="https://themefisher.com/free-bootstrap-templates/" target="_blank" rel="noopener">Themefisher</a> Airspace template. Documentation layout follows the MapSafe QGIS development design.</p></footer></main><aside class="toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><a href="#guide-top">Decrypt</a><a href="#decryption">Decryption</a><a href="#nested-recovery">How the volume is recovered</a><a href="#passphrase-levels">Passphrase lengths and access levels</a><a href="#choose-level">Choose the intended representation</a><a href="#decrypt-volume">Decrypt and download the dataset</a><a href="#recovery-procedure">Recover the dataset</a><a href="#recovery-failures">If decryption fails</a></nav></aside></div>
 <script>
 (function(){var menu=document.getElementById('docs-menu');var mq=window.matchMedia('(max-width: 900px)');function layout(){menu.open=!mq.matches}layout();if(mq.addEventListener){mq.addEventListener('change',layout)}else{mq.addListener(layout)}})();
 </script>

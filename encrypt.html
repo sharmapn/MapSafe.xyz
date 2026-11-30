@@ -96,6 +96,8 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
 .guide-content figcaption{margin-top:.65rem}
 .guide-content .workflow-grid{grid-template-columns:repeat(1,minmax(0,1fr))}
 @container (min-width:660px){.guide-content .workflow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-content .workflow-grid:has(>article:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.guide-content table{border-collapse:collapse;width:100%;margin:1.2rem 0 1.5rem;font-size:.92rem;table-layout:fixed}.guide-content th,.guide-content td{border:1px solid var(--line);padding:.7rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.guide-content th{background:var(--soft);font-weight:650}.guide-content tr:nth-child(even){background:#f9fbf9}@media(max-width:560px){.guide-content th,.guide-content td{font-size:.82rem;padding:.4rem}}
 </style>
 </head>
 <body>
@@ -111,7 +113,12 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
           
           
 
-          <h2 id="levels">Encryption levels</h2><ul class="a">
+          <h2 id="cryptography">Browser encryption implementation</h2>
+<p>The current source uses Web Crypto, PBKDF2 with SHA-256, and AES-GCM with a 256-bit key to encrypt the packaged data. AES-GCM provides confidentiality and an authentication check for encrypted content; it does not supply a digital signature identifying the data owner.</p>
+<p>The source currently uses 10,000 PBKDF2 iterations and an eight-byte random salt. These describe the existing research implementation, not a recommendation for a new design. Key derivation, passphrase entropy and the application environment require separate security assessment.</p>
+<aside class="guide-note"><strong>Security limitation:</strong> The current passphrase generator uses Math.random rather than a cryptographically secure random generator, and diagnostic logging exposes passphrase terms in the browser console. These issues should be corrected and the cryptography reviewed before sensitive operational deployment. Do not share console logs or use real confidential data while evaluating the current implementation.</aside>
+
+<h2 id="levels">Encryption levels</h2><ul class="a">
             <li>The full 15 term passphrase is used to encrypt the original dataset,</li>
             <li>10 terms of the full passphrase to encrypt the masked dataset, and </li>
             <li>5 terms of the full passphrase to encrypt the `more' masked dataset.</li>
@@ -119,7 +126,12 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
 					
           <p>These passphrases are required to later decrypt to each of the three levels.</p>
 
-          <h2 id="encryption-flow">Encryption and decryption process</h2><p>A detailed description of the encryption and decryption processes are provided in this image. 
+          <h2 id="nested-volume">How nested encryption works</h2>
+<p>The fine-level archive contains the original zipped shapefile. If the medium level is included, its archive contains the derived representation, metadata and the encrypted fine-level archive. If the coarse level is also included, its archive contains the coarser representation, metadata and the encrypted medium-level archive. Each included layer is encrypted with the corresponding passphrase prefix.</p>
+<table><thead><tr><th scope="col">Level</th><th scope="col">Representation</th><th scope="col">Passphrase</th></tr></thead><tbody><tr><td>Fine (1)</td><td>Original dataset</td><td>All 15 terms</td></tr><tr><td>Medium (2)</td><td>Masked or binned dataset</td><td>First 10 terms</td></tr><tr><td>Coarse (3)</td><td>Further-masked or binned dataset</td><td>First 5 terms</td></tr></tbody></table>
+<p>The medium passphrase uses the first ten terms of the full passphrase; coarse uses the first five. A recipient given a longer prefix also knows the shorter prefixes. The scheme is hierarchical, not an independent account or public-key recipient system.</p>
+
+<h2 id="encryption-flow">Encryption and decryption process</h2><p>A detailed description of the encryption and decryption processes are provided in this image. 
 
 <img src="https://mapsafe.xyz/images/EncDecFlow.png" alt="Encryption Decryption Flow">
           
@@ -130,8 +142,16 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem}
           <h2 id="representations">Multiple levels of spatial detail</h2><p>The obfuscation (masking and hexabinning) and encryption are carried out at multiple levels:</p> 
 
 <img src="images/encdeclevels.png" alt="Encryption decryption levels">
+<h2 id="included-content">What is in the encrypted volume?</h2>
+<p>The original and masked point representations are packaged as zipped shapefiles. Binned representations are stored as GeoJSON in the corresponding archives. The source also includes metadata describing the protection levels and parameters. The final outer encrypted volume is downloaded with an .enc suffix.</p>
+<p>The selected representations travel together, but knowing a coarse passphrase does not itself provide the longer terms needed to recover finer levels. This design assumes that passphrase generation, derivation and handling provide adequate protection; that assumption requires assessment in the current implementation.</p>
+
 <h2 id="generate-passphrase">Generate a passphrase</h2><p>Select <strong>Generate passphrase for encryption</strong>. Store the generated passphrase securely. Share only the terms required for the intended access level.</p>
-<h2 id="include-levels">Choose the levels to include</h2><p>Select <strong>Fine</strong> to include only the original dataset, <strong>Add medium</strong> to include a masked representation as well, or <strong>All Three</strong> to include the further-masked or binned representation. Select <strong>Encrypt and Download Dataset</strong> to save the encrypted volume.</p><aside class="guide-note"><strong>Passphrase protection:</strong> Keep the full passphrase private and share the appropriate terms through a secure channel. The ability to decrypt a level depends on that level being included in the encrypted volume.</aside><div class="lead-actions"><a class="action primary" href="safeguard.html">Open Safeguarding</a><a class="action" href="notarise.html">Next: Notarise</a></div></div><nav class="guide-pager" aria-label="Previous and next documentation pages"><a href="anonymise.html">← Anonymise</a><a href="notarise.html">Notarise →</a></nav><footer class="docs-footer"><p>MapSafe browser-based documentation. <a href="https://github.com/sharmapn/MapSafe.xyz">Source code on GitHub</a> · <a href="contact.html">Contact</a> · <a href="disclaimer.html">Disclaimer</a></p><p>Original browser guides used the <a href="https://themefisher.com/free-bootstrap-templates/" target="_blank" rel="noopener">Themefisher</a> Airspace template. Documentation layout follows the MapSafe QGIS development design.</p></footer></main><aside class="toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><a href="#guide-top">Encrypt</a><a href="#encryption">What is encryption?</a><a href="#levels">Encryption levels</a><a href="#encryption-flow">Encryption and decryption process</a><a href="#representations">Multiple levels of spatial detail</a><a href="#generate-passphrase">Generate a passphrase</a><a href="#include-levels">Choose the levels to include</a></nav></aside></div>
+<h2 id="include-levels">Choose the levels to include</h2><p>Select <strong>Fine</strong> to include only the original dataset, <strong>Add medium</strong> to include a masked representation as well, or <strong>All Three</strong> to include the further-masked or binned representation. Select <strong>Encrypt and Download Dataset</strong> to save the encrypted volume.</p><aside class="guide-note"><strong>Passphrase protection:</strong> Keep the full passphrase private and share the appropriate terms through a secure channel. The ability to decrypt a level depends on that level being included in the encrypted volume.</aside><h2 id="save-volume">Save and handle the encrypted release</h2>
+<ol><li>Generate a fresh passphrase for the intended non-sensitive evaluation or approved release.</li><li>Select Fine, Add medium or All Three according to the needed representations.</li><li>Select Encrypt and Download Dataset and retain the encrypted output intact.</li><li>Keep the passphrase private, retaining terms in their exact order. Share only the appropriate prefix through a secure channel.</li><li>Test recovery and, if required, proceed to <a href="notarise.html">Notarise</a>.</li></ol>
+<p>An unencrypted masked or binned download is not the same as the encrypted volume. Treat any exported representation according to its remaining disclosure risk. Changing a recipient's role does not revoke a passphrase or file that they already hold.</p>
+
+<div class="lead-actions"><a class="action primary" href="safeguard.html">Open Safeguarding</a><a class="action" href="notarise.html">Next: Notarise</a></div></div><nav class="guide-pager" aria-label="Previous and next documentation pages"><a href="anonymise.html">← Anonymise</a><a href="notarise.html">Notarise →</a></nav><footer class="docs-footer"><p>MapSafe browser-based documentation. <a href="https://github.com/sharmapn/MapSafe.xyz">Source code on GitHub</a> · <a href="contact.html">Contact</a> · <a href="disclaimer.html">Disclaimer</a></p><p>Original browser guides used the <a href="https://themefisher.com/free-bootstrap-templates/" target="_blank" rel="noopener">Themefisher</a> Airspace template. Documentation layout follows the MapSafe QGIS development design.</p></footer></main><aside class="toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><a href="#guide-top">Encrypt</a><a href="#encryption">What is encryption?</a><a href="#cryptography">Browser encryption implementation</a><a href="#levels">Encryption levels</a><a href="#nested-volume">How nested encryption works</a><a href="#encryption-flow">Encryption and decryption process</a><a href="#representations">Multiple levels of spatial detail</a><a href="#included-content">What is in the encrypted volume?</a><a href="#generate-passphrase">Generate a passphrase</a><a href="#include-levels">Choose the levels to include</a><a href="#save-volume">Save and handle the encrypted release</a></nav></aside></div>
 <script>
 (function(){var menu=document.getElementById('docs-menu');var mq=window.matchMedia('(max-width: 900px)');function layout(){menu.open=!mq.matches}layout();if(mq.addEventListener){mq.addEventListener('change',layout)}else{mq.addListener(layout)}})();
 </script>
