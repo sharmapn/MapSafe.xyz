@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3F5J4K9');</script>
+<!-- End Google Tag Manager -->
+
+  <!-- Basic Page Needs
+  ================================================== -->
+  <meta charset="utf-8">
+  <title>MapSafe | Tools for Geospatial Data Sovereignty</title>
+
+  <!-- Mobile Specific Metas
+  ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Explore MapSafe for the browser, QGIS desktop and Android mobile GIS: spatial anonymisation, encryption, optional blockchain notarisation and controlled access.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="Themefisher">
+  <meta name="theme-name" content="airspace">
+  <meta name="generator" content="Themefisher Airspace Template v1.0">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="images/logo.png" />
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="plugins/animate-css/animate.css">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="plugins/magnific-popup/magnific-popup.css">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/theme/style.css">
+  
+
+  <style>
+    .col-lg-2 {
+      flex: 0 0 50.0%;
+      max-width: 50.0%;
+    }
+    .col-lg-3 {
+      flex: 0 0 33.33333%;
+      max-width: 33.33333%;
+    }
+  
+    /* Preview-only platform hub styling. Existing shared theme files are unchanged. */
+    .slider .ms-hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+    .ms-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:1px solid transparent;border-radius:5px;font-size:14px;font-weight:600;line-height:1.4;text-decoration:none!important;text-align:center;transition:background .15s,border-color .15s}
+    .ms-button-light{background:#fff;color:#216438!important}.ms-button-light:hover{background:#edf5ee}
+    .ms-button-outline-light{border-color:#fff;color:#fff!important;background:rgba(0,0,0,.15)}.ms-button-outline-light:hover{background:rgba(0,0,0,.35)}
+    .ms-button-green{background:#287842;color:#fff!important}.ms-button-green:hover{background:#1e6133}
+    .ms-platforms,.ms-comparison,.ms-demo-section,.ms-resources{padding:64px 0}
+    .ms-platforms{background:#f5f8f5;border-bottom:1px solid #dce6dd}
+    .ms-platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .ms-platform-card{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid #dce6dd;border-radius:8px;padding:26px 24px;box-shadow:0 3px 12px rgba(24,62,37,.045)}
+    .ms-platform-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .ms-platform-icon{display:grid;place-items:center;background:#eaf3eb;color:#287842;border-radius:8px;width:50px;height:50px;font-size:29px;flex-shrink:0}
+    .ms-platform-tag{color:#53665a;font-size:13px;font-weight:600;line-height:1.4}
+    .ms-platform-card h3{font-size:23px;font-weight:600;color:#24392c;margin:0 0 14px;line-height:1.3}
+    .ms-platform-card p{color:#45554a;font-size:15px;line-height:1.75;margin:0 0 14px}
+    .ms-platform-card ul{padding:0 0 0 19px;list-style:disc;margin:0 0 24px;color:#354c3c;font-size:14px;line-height:1.6}
+    .ms-platform-card li{list-style:disc;margin:5px 0}
+    .ms-platform-links{margin-top:auto}.ms-platform-links .ms-button{width:100%}
+    .ms-secondary-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;padding-top:15px;font-size:13px}
+    .ms-secondary-links a,.ms-demo-links a,.ms-table a,.ms-text-link{color:#216438!important;text-decoration:underline;text-underline-offset:3px}
+    .ms-interface{margin:0}.ms-interface img{max-width:100%;height:auto}.ms-interface figcaption{font-size:13px;color:#53665a;line-height:1.6;margin-top:10px}
+    .ms-shared-workflow{padding:48px 0}.ms-shared-workflow .service-item{margin-bottom:15px}
+    .ms-accessing{background:#f5f8f5}
+    .ms-table-scroll{overflow-x:auto;border:1px solid #dce6dd;border-radius:6px}
+    .ms-table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px;line-height:1.6;color:#354c3c}
+    .ms-table th,.ms-table td{border-bottom:1px solid #dce6dd;border-right:1px solid #dce6dd;padding:15px 17px;text-align:left;vertical-align:top}
+    .ms-table thead th{background:#edf4ee;color:#244b32;font-weight:600}.ms-table tbody th{font-weight:600;min-width:140px}.ms-table tbody tr:nth-child(even){background:#f9fbf9}
+    .ms-table td:last-child,.ms-table th:last-child{border-right:0}.ms-table tbody tr:last-child>*{border-bottom:0}
+    .ms-research-note{margin:24px 0 0;padding:15px 18px;background:#f5f8f5;border-left:3px solid #287842;font-size:14px;line-height:1.75;color:#415348}
+    .ms-demo-section{background:#f5f8f5}.ms-demo-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px;margin:24px 0 0;font-size:15px}
+    .ms-resources{padding:44px 0}.ms-platforms .section-title p,.ms-comparison .section-title p,.ms-demo-section .section-title p{max-width:800px;margin-left:auto;margin-right:auto}
+    .ms-platform-card a:focus-visible,.ms-button:focus-visible,.ms-table-scroll:focus-visible{outline:3px solid #49aa4b;outline-offset:3px}
+    @media(max-width:991px){.ms-platform-grid{grid-template-columns:1fr;gap:18px}.ms-platform-card{padding:22px}.ms-platform-links .ms-button{width:auto}.ms-secondary-links{justify-content:flex-start}.ms-shared-workflow .col-lg-3{flex:0 0 100%;max-width:100%}}
+    @media(max-width:575px){.ms-platforms,.ms-comparison,.ms-demo-section,.ms-resources{padding:40px 0}.ms-hero-actions .ms-button{width:100%}.ms-platform-links .ms-button{width:100%}}
+
+  </style>
+
+</head>
+
+<body id="body">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3F5J4K9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Header Start -->
+<header class="navigation">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <nav class="navbar navbar-expand-lg p-0">
+          <a class="navbar-brand" href="index_platforms_dev.html">
+            <img src="images/logo_name.png" style="width:195px;height:50px;" alt="Logo">
+          </a>
+
+          <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09" aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="ion-android-menu"></span>
+          </button>
+
+          <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item active">
+                <a class="nav-link" href="index_platforms_dev.html" aria-current="page">Home</a>
+              </li>
+              <li class="nav-item dropdown @@portfolio">
+                <a class="nav-link dropdown-toggle" href="#" id="dropdown03" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  Guides <span class="ion-ios-arrow-down"></span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="dropdown03">
+                  <li><a class="dropdown-item" href="documentation.html">Browser documentation</a></li>
+                  <li><a class="dropdown-item" href="QGISPlugin/index.html">QGIS plugin documentation</a></li>
+                  <li><a class="dropdown-item" href="mobile/index.html">Mobile documentation</a></li>
+                  <li class="dropdown-divider" role="separator"></li>
+                  <li><a class="dropdown-item" href="safeguarding-guide.html">Browser safeguarding guide</a></li>
+                  <li><a class="dropdown-item" href="verification-guide.html">Browser accessing guide</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#platforms">Tools</a></li>
+              <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="browserMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Browser app <span class="ion-ios-arrow-down"></span></a>
+                <ul class="dropdown-menu" aria-labelledby="browserMenu">
+                  <li><a class="dropdown-item" href="safeguard.html">Safeguard</a></li>
+                  <li><a class="dropdown-item" href="verification.html">Access</a></li>
+                </ul>
+              </li>
+              <li class="nav-item @@contact"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item @@service"><a class="nav-link" href="disclaimer.html">Disclaimer</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- header close -->
+
+<!-- Slider Start -->
+<section class="slider">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block">
+          <h1 class="animated fadeInUp">MapSafe: Geospatial Data Sovereignty</h1>
+          <p class="animated fadeInUp">Protect sensitive locations, control access to geospatial datasets and verify their integrity.<br>
+            One shared approach, three tools: browser, QGIS desktop and mobile GIS.</p>
+          <div class="ms-hero-actions"><a class="ms-button ms-button-light" href="#platforms">Explore the tools and documentation</a><a class="ms-button ms-button-outline-light" href="#safeguarding">How MapSafe works</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Platform and documentation hub -->
+<section class="ms-platforms" id="platforms" aria-labelledby="platforms-title">
+ <div class="container">
+  <div class="section-title text-center"><h2 id="platforms-title">Three MapSafe tools</h2><p>Choose the environment that suits your work. Each tool follows the same broad geoprivacy approach, with its own implementation and detailed documentation.</p></div>
+  <div class="ms-platform-grid">
+   <article class="ms-platform-card"><div class="ms-platform-top"><span class="ms-platform-icon" aria-hidden="true"><i class="icon ion-android-globe"></i></span><span class="ms-platform-tag">Web application</span></div><h3>MapSafe Browser</h3><p>Safeguard and access geospatial datasets directly in your web browser, without installing specialist GIS software. Load zipped shapefiles, create masked or binned representations and protect different levels of detail using nested encryption.</p><ul><li>Local browser processing</li><li>Donut masking and H3 hexagonal binning</li><li>Multi-level passphrase encryption</li></ul><div class="ms-platform-links"><a class="ms-button ms-button-green" href="documentation.html" aria-label="Read MapSafe Browser documentation">Read documentation <span aria-hidden="true">→</span></a><div class="ms-secondary-links"><a href="safeguard.html">Safeguard data</a><a href="verification.html">Access data</a></div></div></article>
+<article class="ms-platform-card"><div class="ms-platform-top"><span class="ms-platform-icon" aria-hidden="true"><i class="icon ion-monitor"></i></span><span class="ms-platform-tag">Desktop GIS</span></div><h3>MapSafe QGIS Plugin</h3><p>Bring the MapSafe workflow into your familiar QGIS desktop environment. Prepare and inspect geospatial layers, protect different levels of spatial detail with encryption, and shield passphrases using public-key encryption.</p><ul><li>Integrated QGIS workflow</li><li>Donut masking and hexagonal binning</li><li>Multi-level encryption and passphrase shielding</li></ul><div class="ms-platform-links"><a class="ms-button ms-button-green" href="QGISPlugin/index.html" aria-label="Read MapSafe QGIS Plugin documentation">Read documentation <span aria-hidden="true">→</span></a><div class="ms-secondary-links"><a href="QGISPlugin/gettingstarted.html">Getting started</a><a href="https://github.com/sharmapn/MapSafe-QGIS-plugin">Plugin source</a></div></div></article>
+<article class="ms-platform-card"><div class="ms-platform-top"><span class="ms-platform-icon" aria-hidden="true"><i class="icon ion-android-phone-portrait"></i></span><span class="ms-platform-tag">Android · NextGIS Mobile</span></div><h3>MapSafe Mobile</h3><p>Protect field observations on the mobile device and share approved representations with an authorised NextGIS community. Select recipients using OpenPGP identities, verify protected packages and display recovered layers in mobile GIS.</p><ul><li>Halo masking and H3 hexagonal binning</li><li>Recipient-specific OpenPGP encryption</li><li>NextGIS community sharing</li></ul><div class="ms-platform-links"><a class="ms-button ms-button-green" href="mobile/index.html" aria-label="Read MapSafe Mobile documentation">Read documentation <span aria-hidden="true">→</span></a><div class="ms-secondary-links"><a href="mobile/gettingstarted.html">Getting started</a><a href="mobile/download.html">Download</a></div></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- Wrapper Start -->
+<section class="about section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <div class="block">
+          <div class="section-title">
+            <h2>About MapSafe</h2>
+            <p>
+              Sharing geospatial data is essential for research, planning and decision-making, but revealing precise locations can put individuals, communities and sensitive sites at risk.
+              MapSafe brings together spatial masking, encryption and blockchain notarisation to help you manage these risks and retain control over access to your data.
+            </p>
+          </div>
+          <p>
+            Designed for researchers, GIS professionals, organisations and communities, MapSafe supports geospatial data sovereignty: retaining control over how sensitive geographic information is protected, shared and accessed. Use the browser tool for a web-based workflow, the QGIS plugin for desktop GIS, or MapSafe Mobile for fieldwork and community exchange.
+          </p>
+          <p>Different recipients may need different representations of the same dataset. For example, a custodian may require precise coordinates, while a researcher may only need approximate point locations or a map of spatial density. MapSafe combines complementary privacy, confidentiality and integrity mechanisms so that the release can be prepared for its intended purpose.</p>
+          <p>The research paper <a class="ms-text-link" href="https://onlinelibrary.wiley.com/doi/10.1111/tgis.13094" target="_blank" rel="noopener">MapSafe: A complete tool for achieving geospatial data sovereignty</a> describes the original approach. The desktop and mobile tools extend that approach into other GIS environments.</p>
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <div class="block">
+          <figure class="ms-interface"><img src="images/MapsafeWebsite4Large.png" alt="Browser-based MapSafe interface" loading="lazy"><figcaption>Example of the original browser-based MapSafe interface. The QGIS and mobile tools have their own interfaces.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Start -->
+<section class="service ms-shared-workflow" id="safeguarding">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <div class="section-title">
+          <h2>Safeguarding</h2>
+          <p>
+            The three MapSafe tools share three complementary protection mechanisms: anonymise, encrypt and notarise.<br> Together, they address location privacy, access control and data integrity. The implementation and sharing workflow vary by platform.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="service-item">
+          <i class="icon ion-android-pin"></i>
+          <h4>Anonymise</h4>
+          <p>
+            Reduce the risk of revealing sensitive locations using <b>geomasking</b> or <b>hexagonal binning</b> (spatial aggregation).
+            Obscure precise locations while retaining useful spatial patterns where possible.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="service-item">
+          <i class="icon ion-ios-locked"></i>
+          <h4>Encrypt</h4>
+          <p>
+            <b>Encrypt</b> the original or anonymised geospatial dataset to control access to its contents. Browser and QGIS support different levels of spatial detail through passphrases; Mobile uses recipient-specific OpenPGP encryption.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="service-item">
+          <i class="icon ion-ribbon-b"></i>
+          <h4>Notarise</h4>
+          <p>
+            <b>Notarise the filename and cryptographic hash of the encrypted file</b> on a blockchain, where the relevant network and wallet are available. This optional integrity record supports later checks without publishing the underlying dataset.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Start -->
+<section class="service ms-shared-workflow ms-accessing" id="accessing">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <div class="section-title">
+          <h2>Accessing</h2>
+          <p>
+            As a recipient, check the integrity of the shared encrypted dataset, then decrypt and display the representation intended for you. The three tools share these objectives, while the credentials and evidence used for recovery depend on the platform.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="service-item">
+          <i class="icon ion-android-checkmark-circle"></i>
+          <h4>Verify</h4>
+          <p>
+            <b>Verify</b> the encrypted dataset against its trusted cryptographic hash reference, including a notarised record when available. Mobile also uses registry evidence and checks the sender's OpenPGP signature during decryption.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="service-item">
+          <i class="icon ion-unlocked"></i>
+          <h4>Decrypt</h4>
+          <p>
+            <b>Decrypt</b> the geospatial dataset using the appropriate credential. Browser and QGIS recover the included spatial level through passphrases; Mobile unlocks the recipient's local private key to recover the selected representation.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="service-item">
+          <i class="icon ion-android-globe"></i>
+          <h4>Display</h4>
+          <p>
+            Display the recovered geospatial dataset in your chosen environment: the browser, QGIS or mobile GIS. View the original or an anonymised representation according to the protected release and the access provided.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ms-comparison" id="compare">
+ <div class="container"><div class="section-title text-center"><h2>One approach, different implementations</h2><p>All three tools bring location privacy, access control and integrity checks together. Choose the appropriate workflow for your environment and the intended recipients.</p></div>
+ <div class="ms-table-scroll" role="region" aria-label="Comparison of MapSafe tools" tabindex="0"><table class="ms-table"><thead><tr><th scope="col">Capability</th><th scope="col">Browser</th><th scope="col">QGIS</th><th scope="col">Mobile</th></tr></thead><tbody>
+ <tr><th scope="row">Environment</th><td>Web browser</td><td>QGIS desktop</td><td>NextGIS Mobile (Android)</td></tr>
+ <tr><th scope="row">Anonymisation</th><td>Donut masking; hexagonal binning</td><td>Donut masking; hexagonal binning</td><td>Halo masking; hexagonal binning</td></tr>
+ <tr><th scope="row">Encryption and access</th><td>Nested encryption; hierarchical passphrases</td><td>Multi-level AES encryption; public-key passphrase shielding</td><td>OpenPGP hybrid encryption for selected recipients</td></tr>
+ <tr><th scope="row">Integrity evidence</th><td>SHA-256 hash; blockchain record when notarised</td><td>Cryptographic hash; blockchain record when notarised</td><td>Registry digest; optional blockchain record; OpenPGP checks</td></tr>
+ <tr><th scope="row">Sharing</th><td>Encrypted volume and appropriate passphrase terms</td><td>Encrypted volume and shielded passphrase</td><td>NextGIS community resources and access-control lists</td></tr>
+ <tr><th scope="row">Detailed guides</th><td><a href="documentation.html">Browser documentation →</a></td><td><a href="QGISPlugin/index.html">QGIS documentation →</a></td><td><a href="mobile/index.html">Mobile documentation →</a></td></tr>
+ </tbody></table></div>
+ <p class="ms-research-note"><strong>Privacy and security:</strong> Anonymisation reduces location disclosure risk but does not guarantee anonymity. Encryption controls recovery, while integrity checks compare a file with trusted reference evidence; they do not establish the truth of the underlying observations. These research implementations should be assessed against the intended deployment and data sensitivity. Refer to each tool's documentation for its limitations and requirements.</p>
+ </div>
+</section>
+<section class="ms-demo-section" id="demonstrations">
+ <div class="container"><div class="section-title text-center"><h2>See MapSafe in action</h2><p>Watch the original browser demonstration, or explore the QGIS and mobile workflow guides for their platform-specific illustrations and instructions.</p></div>
+ <!-- Video -->
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+  <a href="https://www.youtube.com/watch?v=IfVpUDfROUQ" target="_blank" rel="noopener noreferrer" aria-label="Watch the MapSafe safeguarding and verification demonstration on YouTube (opens in a new tab)" style="display:block; width:800px; max-width:100%; line-height:0;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" width="800" height="467" role="img" aria-label="MapSafe safeguarding and verification demonstration" style="display:block; width:100%; height:auto;">
+      <defs>
+        <clipPath id="mapsafe-video-clip"><rect x="1" y="1" width="598" height="348" rx="5"/></clipPath>
+        <g id="mapsafe-video-streets" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-15 40 L95 55 180 17 245 22 M-15 92 L72 110 145 85 190 47 252 48 M-12 142 L82 150 143 125 205 104 253 110 M-10 205 L65 189 117 211 188 184 250 190 M-12 275 L82 260 151 288 233 260 M-10 325 L95 310 172 335 253 316"/>
+          <path d="M35 -10 L45 85 22 145 46 205 35 270 52 360 M105 -10 L113 53 92 117 108 182 85 246 105 360 M170 -10 L160 65 180 114 157 170 168 240 147 312 160 360 M225 -10 L214 58 228 115 207 174 224 235 209 300 225 360"/>
+          <path d="M350 34 L405 57 460 30 530 44 615 20 M348 91 L415 118 482 83 551 98 615 78 M348 157 L400 174 465 143 529 153 615 134 M349 226 L418 246 484 203 550 220 615 193 M345 284 L400 307 479 272 542 289 615 259 M350 335 L425 353 505 316 615 337"/>
+          <path d="M385 -10 L376 73 398 127 374 188 393 263 373 360 M450 -10 L438 70 459 127 435 191 450 254 430 360 M510 -10 L520 55 498 117 521 175 500 245 520 360 M570 -10 L550 67 578 128 560 198 579 262 560 360"/>
+        </g>
+      </defs>
+      <rect x=".5" y=".5" width="599" height="349" rx="5" fill="#ffffff" stroke="#dce1df"/>
+      <g clip-path="url(#mapsafe-video-clip)">
+        <path d="M0 0H600V350H0Z" fill="#fafbfa"/>
+        <path d="M0 0H80L65 39 20 34 0 58Z M485 0H600V32L548 59 502 37Z M0 272L48 258 78 301 58 350H0Z M525 251L600 235V350H560L545 300Z" fill="#eff3ee"/>
+        <use href="#mapsafe-video-streets" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mapsafe-video-streets" stroke="#e7e9e8" stroke-width="8"/>
+        <use href="#mapsafe-video-streets" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mapsafe-video-streets" stroke="#ffffff" stroke-width="5"/>
+        <path d="M-20 235 C120 185 125 270 250 255 S430 125 620 150" fill="none" stroke="#e0e4e2" stroke-width="11"/>
+        <path d="M-20 235 C120 185 125 270 250 255 S430 125 620 150" fill="none" stroke="#ffffff" stroke-width="7"/>
+        <ellipse cx="300" cy="175" rx="176" ry="174" fill="#ffffff" opacity=".93"/>
+        <g stroke="#ffffff" stroke-width="1.3" opacity=".94">
+          <g fill="#dc5454">
+            <circle cx="75" cy="75" r="5"/><circle cx="116" cy="67" r="5"/><circle cx="126" cy="99" r="5"/>
+            <circle cx="486" cy="102" r="5"/><circle cx="513" cy="78" r="5"/>
+            <circle cx="104" cy="265" r="5"/><circle cx="150" cy="280" r="5"/>
+            <circle cx="490" cy="249" r="5"/><circle cx="514" cy="280" r="5"/>
+          </g>
+          <g fill="#3985ce">
+            <circle cx="95" cy="86" r="5"/><circle cx="145" cy="60" r="5"/><circle cx="68" cy="108" r="5"/>
+            <circle cx="465" cy="85" r="5"/><circle cx="530" cy="112" r="5"/>
+            <circle cx="129" cy="250" r="5"/><circle cx="85" cy="289" r="5"/>
+            <circle cx="465" cy="270" r="5"/><circle cx="530" cy="257" r="5"/>
+          </g>
+        </g>
+        <g font-family="Arial, sans-serif" text-anchor="middle">
+          <text x="300" y="100" font-size="39" font-weight="700" fill="#49aa4b">MapSafe</text>
+          <text x="300" y="132" font-size="17" fill="#394b42">Safeguarding and Verification</text>
+          <circle cx="300" cy="200" r="35" fill="#368641"/>
+          <path d="M291 181 L317 200 L291 219 Z" fill="#ffffff"/>
+          <text x="300" y="278" font-size="17" font-weight="600" fill="#30443a">Watch the demonstration</text>
+          <text x="300" y="303" font-size="13" fill="#58675e">Opens on YouTube in a new tab</text>
+        </g>
+      </g>
+    </svg>
+  </a>
+  <p style="margin-top: 10px;">Original browser-based MapSafe demonstration: safeguard a dataset and verify its integrity.</p>
+</div>
+
+
+ <div class="ms-demo-links"><a href="demonstrations.html">Browser demonstrations →</a><a href="QGISPlugin/index.html">QGIS demonstration and guide →</a><a href="mobile/screenshots.html">Mobile screenshot walkthrough →</a></div>
+ </div>
+</section>
+<section class="ms-resources" id="resources"><div class="container"><div class="section-title text-center"><h2>Research and resources</h2><p>Explore the research behind MapSafe and the documentation for each implementation.</p></div><div class="ms-demo-links"><a href="https://onlinelibrary.wiley.com/doi/10.1111/tgis.13094" target="_blank" rel="noopener">Original research publication →</a><a href="https://github.com/sharmapn/MapSafe.xyz" target="_blank" rel="noopener">MapSafe GitHub repository →</a><a href="contact.html">Contact →</a></div></div></section>
+
+<!-- footer Start -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="documentation.html">Browser guide</a></li><li><a href="QGISPlugin/index.html">QGIS guide</a></li><li><a href="mobile/index.html">Mobile guide</a></li><li><a href="contact.html">Contact us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">
+          Copyright <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by
+          <a href="https://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More
+          <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!--Scroll to top-->
+<div id="scroll-to-top" class="scroll-to-top">
+  <span class="icon ion-ios-arrow-up"></span>
+</div>
+
+<!-- Essential Scripts -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<script src="plugins/bootstrap/bootstrap.min.js"></script>
+<script src="plugins/slick/slick.min.js"></script>
+<script src="plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<script src="plugins/shuffle/shuffle.min.js"></script>
+<script src="plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="plugins/google-map/map.js"></script>
+<script src="assets/js/template_script.js"></script>
+
+</body>
+</html>
