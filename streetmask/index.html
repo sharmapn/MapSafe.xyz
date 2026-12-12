@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreetMask — Geoprivacy Tool</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="titlebar">StreetMask — Road-Network k-Anonymity Masking</div>
+
+<div id="main">
+
+  <!-- ═══════════════════ LEFT CONTROL PANEL ═══════════════════ -->
+  <div id="control-panel">
+
+    <!-- Step 1: Load -->
+    <fieldset class="group-box" id="grp-load">
+      <legend>1. Load</legend>
+
+      <div class="form-row">
+        <button id="btn-load-db" onclick="app.onLoadDbClicked()">Load Database (.sqlite)…</button>
+      </div>
+      <p class="info-label" id="lbl-db">No database loaded. The lookup step needs <code>streetmask.sqlite</code>.</p>
+
+      <div class="form-row" style="margin-top:8px;">
+        <button id="btn-load-csv" onclick="app.onLoadCsvClicked()">Load Points CSV…</button>
+      </div>
+      <p class="info-label" id="lbl-csv">Load a CSV with <code>latitude</code>, <code>longitude</code> [, <code>id</code>] columns.</p>
+
+      <div class="form-row" style="margin-top:4px;">
+        <label><input type="checkbox" id="chk-background" checked onchange="map.toggleBackground()">
+          Show surrounding real addresses on map</label>
+      </div>
+
+      <!-- Hidden file inputs -->
+      <div style="margin-top:8px;">
+        <span class="info-label" style="margin-top:0; display:block; margin-bottom:4px;">Or try a sample dataset:</span>
+        <div style="display:flex; flex-wrap:wrap; gap:4px;">
+          <button onclick="app.loadSample('wellington')" style="font-size:11px;">&#127757; Wellington, NZ</button>
+          <button onclick="app.loadSample('torshavn')" style="font-size:11px;">&#127757; Tórshavn, FO</button>
+          <button onclick="app.loadSample('ottawa')" style="font-size:11px;">&#127757; Ottawa, CA</button>
+        </div>
+        <p class="info-label" style="font-size:10px; color:#777; margin-top:3px;">Points load directly onto the map. Database lookup required for real depths.</p>
+      </div>
+
+      <input type="file" id="file-db"  accept=".sqlite,.db" style="display:none"
+             onchange="app.onDbFileSelected(this)">
+      <input type="file" id="file-csv" accept=".csv,.txt"   style="display:none"
+             onchange="app.onCsvFileSelected(this)">
+    </fieldset>
+
+    <!-- Step 2: Target -->
+    <fieldset class="group-box disabled" id="grp-target">
+      <legend>2. Target</legend>
+      <div class="form-row">
+        <label for="inp-k">Desired k-anonymity (&ge;)</label>
+        <input type="number" id="inp-k" value="20" min="1" max="100000" disabled>
+      </div>
+    </fieldset>
+
+    <!-- Step 3: Look up -->
+    <fieldset class="group-box disabled" id="grp-lookup">
+      <legend>3. Look up</legend>
+
+      <div class="radio-row">
+        <label><input type="radio" name="lookup-mode" id="radio-db" value="database" checked
+                      onchange="app.onLookupModeChanged()"> Database (exact)</label>
+        <label><input type="radio" name="lookup-mode" id="radio-model" value="model"
+                      onchange="app.onLookupModeChanged()"> Surrogate model (~73&nbsp;%)</label>
+      </div>
+
+      <div id="model-file-row" style="display:none; margin-top:6px;">
+        <button onclick="app.onLoadModelClicked()">Load model file (.pkl.gz)…</button>
+        <p class="info-label" id="lbl-model-file">No model loaded.</p>
+        <input type="file" id="file-model" accept=".pkl.gz,.pkl" style="display:none"
+               onchange="app.onModelFileSelected(this)">
+      </div>
+
+      <div class="form-row" style="margin-top:8px;">
+        <button id="btn-lookup" class="primary" onclick="app.onLookupClicked()" disabled>
+          Suggest Masking From Database
+        </button>
+      </div>
+      <p class="info-label" id="lbl-lookup">Not looked up yet.</p>
+    </fieldset>
+
+    <!-- Step 4: Mask -->
+    <fieldset class="group-box disabled" id="grp-mask">
+      <legend>4. Mask</legend>
+      <div class="form-row">
+        <label for="sel-policy">Depth policy</label>
+      </div>
+      <select id="sel-policy" disabled>
+        <option value="0">Smallest valid depth (least displacement)</option>
+        <option value="1">Random among the 5 smallest valid depths</option>
+        <option value="2" selected>Random, displacement up to 2× the smallest (recommended)</option>
+        <option value="3">Random among all valid depths (largest traceback, largest displacement)</option>
+      </select>
+      <div class="form-row" style="margin-top:6px;">
+        <label><input type="checkbox" id="chk-inverse" checked disabled>
+          Also require inverse k (store-holder attack) &ge; target</label>
+      </div>
+      <div class="form-row">
+        <label><input type="checkbox" id="chk-uniform" disabled>
+          Uniform: mask every point at the largest depth</label>
+      </div>
+      <div class="form-row" style="margin-top:8px;">
+        <button id="btn-mask" class="primary" onclick="app.onMaskClicked()" disabled>Apply Masking</button>
+      </div>
+      <p class="info-label" id="lbl-mask">Not masked yet.</p>
+    </fieldset>
+
+    <!-- Step 5: Verify (web — stored k only; live verify needs desktop app) -->
+    <fieldset class="group-box disabled" id="grp-verify">
+      <legend>5. Verify</legend>
+      <p class="info-label">
+        Live re-verification (re-running the masking algorithm on the road network) requires
+        the desktop app. This web tool shows the <strong>stored k-guarantee</strong> from the database,
+        which is exact for the snap cell.
+      </p>
+    </fieldset>
+
+    <!-- Step 6: Export -->
+    <fieldset class="group-box disabled" id="grp-export">
+      <legend>6. Export</legend>
+      <div class="form-row">
+        <button id="btn-export" onclick="app.onExportClicked()" disabled>Export CSV (all points, 15 columns)…</button>
+      </div>
+    </fieldset>
+
+    <!-- Progress / status -->
+    <div id="progress-wrap">
+      <progress id="progress-bar"></progress>
+      <p id="status-label"></p>
+    </div>
+
+  </div><!-- /control-panel -->
+
+  <!-- ═══════════════════ RIGHT PANEL ═══════════════════ -->
+  <div id="right-panel">
+    <div id="map"></div>
+
+    <div id="results-wrap">
+      <h3>Points</h3>
+      <div id="results-table-wrap">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th title="Hover for snap/error detail">Point</th>
+              <th>Road node (OSM)</th>
+              <th>Cell (m)</th>
+              <th>Snap (m)</th>
+              <th>Depth</th>
+              <th>Disp. (m)</th>
+              <th title="k_min from depth curve">k guaranteed</th>
+              <th title="k_inv: inverse-k guarantee">k inverse</th>
+              <th title="k_inv_any: depth unknown">k inv. (depth unk.)</th>
+              <th>Traceback &tau;</th>
+              <th>Origin nodes &alpha;</th>
+              <th title="Exact k for this point — desktop only">k exact</th>
+              <th>Verified</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div><!-- /right-panel -->
+
+</div><!-- /main -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- pako: browser zlib for decompressing curve BLOBs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+<!-- sql.js: SQLite compiled to WebAssembly -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="js/map.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
