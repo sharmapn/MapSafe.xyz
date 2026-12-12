@@ -2,8 +2,7 @@
 
 **Road-network k-anonymity masking for sensitive address points — directly in your browser. No server, no installation, no data leaves your machine.**
 
-> Live at: [mapsafe.xyz](https://mapsafe.xyz) *(coming soon)*
-> Preview: [claude.ai/artifact/QzRwGZHcsTgf1a5UzmVLoy](https://claude.ai/artifact/QzRwGZHcsTgf1a5UzmVLoy)
+> **Live at: [mapsafe.xyz/streetmask/](https://mapsafe.xyz/streetmask/)**
 
 ---
 
@@ -35,16 +34,39 @@ This web tool is the browser-based companion to the full Python desktop applicat
 
 ## Screenshots
 
-> *Screenshots will be added here once the tool is live at mapsafe.xyz.*
+### Step 1 — Initial load screen
 
-**Step 1 — Load screen with sample datasets:**
-The left control panel shows the Load group box with database and CSV loaders, plus three sample dataset buttons. The right panel shows a world map at zoom 2.
+![Step 1 — Load screen](images/step1-load.jpg)
 
-**Step 3 — After loading Wellington sample and running lookup:**
-Blue circle markers appear on Wellington's CBD streets. The results table below the map fills in with road node OSM IDs, cell sizes, snap distances, and suggested depths.
+The left panel shows the six workflow steps. Step 1 has the database loader, CSV loader, and three sample dataset buttons. The right panel shows a world map at default zoom.
 
-**Step 4 — After applying masking:**
-Red markers appear at each masked node. A thin red line connects each original point to its masked position. A faint red circle shows the k-anonymity radius. The table now shows k-guaranteed and displacement values.
+---
+
+### Step 2 — Sample dataset loaded on map
+
+![Step 2 — Wellington sample loaded](images/step2-sample-loaded.jpg)
+
+After clicking **Wellington, NZ**, 10 blue circle markers appear on Wellington's CBD streets. The results table fills in with point IDs — ready for lookup.
+
+---
+
+### Step 3 — After running lookup (demo mode)
+
+![Step 3 — Lookup with demo depths](images/step3-lookup.jpg)
+
+Clicking **Suggest Masking From Database** in demo mode assigns random depths (10–29). With a real database loaded, this shows exact depths from pre-computed depth curves. The table's Depth column fills in for each point.
+
+---
+
+### Step 4 — After applying masking
+
+![Step 4 — Masked points on map](images/step4-masked.jpg)
+
+Clicking **Apply Masking** displaces each point. Red markers show masked positions, thin lines connect each original point to its masked position, and dashed circles show the k-anonymity radius (the area within which at least *k* real addresses exist).
+
+![Step 4 — Close-up of masked Wellington CBD](images/step4-masked-closeup.jpg)
+
+Close-up of Wellington CBD showing the displacement pattern. Each original blue point is linked to its red masked node on the road network.
 
 ---
 
