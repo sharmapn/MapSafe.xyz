@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology | StreetMask Documentation</title>
+<link rel="icon" href="../../images/favicon.png">
+<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T3F5J4K9');</script>
+<style>
+:root{--green:#287842;--ink:#243329;--muted:#56655d;--line:#dce5df;--paper:#fff;--soft:#f4f7f4;--header-height:68px;--side-width:226px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--header-height) + 24px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:inherit;line-height:1.7;font-size:1rem}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #91c79e;outline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.025em;font-weight:650;margin:0}
+h1{font-size:clamp(2rem,3.2vw,2.8rem);margin:0 0 1.2rem}
+h2{font-size:clamp(1.45rem,2.4vw,1.85rem);margin:0 0 1rem}
+h3{font-size:1.18rem}
+p{margin:0 0 1rem;line-height:1.75;overflow-wrap:anywhere}p:last-child{margin-bottom:0}
+img{max-width:100%;height:auto}
+.skip-link{position:fixed;top:-100px;left:1rem;padding:.65rem 1rem;background:#fff;color:#1e6635;z-index:100}.skip-link:focus{top:1rem}
+.docs-header{position:sticky;top:0;z-index:20;min-height:var(--header-height);padding:.65rem clamp(1rem,3vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);background:var(--paper)}
+.brand{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;min-width:0;font-weight:650}
+.brand img{display:block;width:156px;max-width:42vw;background:white;border-radius:4px;padding:2px 5px}
+.brand-title{font-size:.95rem;line-height:1.25}.header-links{display:flex;gap:1.15rem;align-items:center;font-size:.9rem;white-space:nowrap}.header-links a{color:inherit;text-decoration:none}
+.docs-shell{display:grid;grid-template-columns:var(--side-width) minmax(0,1fr);max-width:1600px;margin:0 auto;align-items:start}
+.sidebar{position:sticky;top:var(--header-height);max-height:calc(100dvh - var(--header-height));overflow-y:auto;background:var(--soft);border-right:1px solid var(--line);padding:1.5rem 1rem}
+#docs-menu summary{display:none}#docs-menu nav{display:grid;gap:.16rem}.nav-label{font-size:.75rem;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:1.2rem .7rem .25rem}.nav-label:first-child{margin-top:0}
+.sidebar a{display:block;padding:.36rem .7rem;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.94rem}.sidebar .nav-child{padding-left:1.25rem}.sidebar a:hover{background:#e8efe9}.sidebar a.current{color:var(--green);background:#e2efe5;font-weight:650}
+.docs-main{min-width:0;padding:clamp(1.5rem,3vw,3rem);max-width:1080px;width:100%;margin:0 auto}
+.breadcrumb{font-size:.83rem;color:var(--muted);margin-bottom:1.1rem}
+.action{display:inline-block;text-decoration:none;border:1px solid var(--green);padding:.55rem .9rem;border-radius:5px;color:var(--green);font-size:.94rem;font-weight:600}.action.primary{background:var(--green);color:white}
+.toc{display:none}
+.docs-footer{padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}.docs-footer p{line-height:1.6}
+@media(max-width:900px){.docs-shell{display:block}.sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:.7rem 1.25rem}#docs-menu summary{display:list-item;cursor:pointer;font-weight:650;color:var(--green);padding:.3rem 0}#docs-menu nav{padding:.75rem 0}.docs-main{padding:1.5rem clamp(1rem,4vw,2rem)}}
+@media(max-width:560px){:root{--header-height:62px}.brand{gap:.5rem}.brand img{width:108px}.brand-title{font-size:.8rem}.header-links{gap:.5rem;font-size:.8rem}.header-links a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--side-width:218px;--green:#287842}
+.docs-header{background:#287842;color:white;border-color:#287842;box-shadow:0 2px 6px #0001}.brand-title{font-size:1rem}
+.sidebar{background:#fff}.docs-main{max-width:1000px}
+@media(min-width:1350px){.docs-shell{grid-template-columns:var(--side-width) minmax(0,1fr) 190px}.toc{display:block;position:sticky;top:calc(var(--header-height) + 1.4rem);border-left:1px solid var(--line);padding:.25rem 1rem;max-height:calc(100vh - 110px);overflow:auto}.toc-title{font-size:.78rem;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:var(--muted);margin:0 0 .65rem}.toc a{display:block;padding:.24rem 0;text-decoration:none;color:var(--muted);font-size:.83rem}.toc a:hover{color:var(--green)}.toc-child{padding-left:.65rem!important}}
+.guide-content{min-width:0;overflow-wrap:anywhere}
+.guide-content h2{margin:2.1rem 0 1rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.guide-content h3{font-size:1.22rem;margin:1.6rem 0 .75rem}
+.guide-content p{line-height:1.78;margin:0 0 1rem}
+.guide-content ul,.guide-content ol{padding-left:1.5rem;margin:.6rem 0 1.2rem}
+.guide-content li{padding:.15rem 0;line-height:1.7}
+.guide-content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em;padding:.1rem .3rem;background:#edf4ee;border-radius:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+.guide-note{padding:1rem 1.2rem;background:#f3f7f3;border-left:3px solid var(--green);margin:1.4rem 0;border-radius:3px}
+.guide-pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0;border-top:1px solid var(--line);margin-top:2rem}
+.guide-pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:.6rem .9rem;font-weight:600;font-size:.92rem}
+.guide-pager a:hover{background:var(--soft)}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3F5J4K9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="docs-header"><a class="brand" href="../index.html"><img src="../../images/logo_name.png" alt="MapSafe"><span class="brand-title">StreetMask<br>Documentation</span></a><nav class="header-links" aria-label="External links"><a href="https://github.com/sharmapn/streetmask_desktop" target="_blank" rel="noopener">GitHub</a><a href="https://mapsafe.xyz/">MapSafe website</a></nav></header>
+<div class="docs-shell"><aside class="sidebar"><details id="docs-menu" open><summary>Documentation menu</summary><nav aria-label="Documentation"><div class="nav-label">Documentation</div><a href="index.html">Overview</a><a href="gettingstarted.html">Getting Started</a><div class="nav-label">Masking Steps</div><a class="nav-child" href="load.html">1. Load &amp; Target</a><a class="nav-child" href="lookup.html">2. Look Up</a><a class="nav-child" href="mask.html">3. Mask</a><a class="nav-child" href="verify.html">4. Verify</a><a class="nav-child" href="export.html">5. Export</a><div class="nav-label">Resources</div><a class="current" aria-current="page" href="methodology.html">Methodology</a><a href="contact.html">Contact</a><a href="https://github.com/sharmapn/streetmask_desktop" target="_blank" rel="noopener">GitHub repository</a></nav></details></aside><main class="docs-main" id="main-content">
+
+<div class="breadcrumb"><a href="index.html">Documentation</a> / Methodology</div>
+<h1>Methodology</h1>
+<div class="guide-content">
+
+<p>StreetMask implements a <em>forward masking</em> algorithm that displaces address points along a real road network to achieve a provable k-anonymity guarantee. This page describes the algorithm, the precomputed database, and the privacy metrics reported by the tool.</p>
+
+<h2 id="k-anonymity">k-Anonymity for address data</h2>
+<p>k-Anonymity is a privacy criterion that requires, for any released record, that at least k−1 other individuals in the dataset are indistinguishable from the record owner along the sensitive attributes. For address masking, the sensitive attribute is location: a masked address meets k-anonymity if at least k real addresses lie within the displacement circle centred on the masked point.</p>
+<p>Traditional geomasking methods — random displacement, donut masking — apply a random offset and then check whether k-anonymity holds. This check can fail, requiring iteration, and the final displacement radius is unknown in advance. StreetMask inverts this process: it selects the displacement depth for which k-anonymity is guaranteed before the displacement is applied.</p>
+
+<h2 id="forward-masking">Forward masking algorithm</h2>
+<p>The forward masking algorithm proceeds as follows:</p>
+<ol>
+  <li><strong>Snap to road node</strong> — The input address is snapped to the nearest road node within a search radius. The snap cell radius is a property of the road node stored in the database.</li>
+  <li><strong>Retrieve depth curve</strong> — The precomputed depth curve for the snapped road node is loaded from the database. The curve stores, for each masking depth d from 1 to 50, the masked node reached by traversing d steps along the road network from the origin, together with the k_min value at that depth.</li>
+  <li><strong>Select masking depth</strong> — The minimum depth d* at which k_min(d*) ≥ target_k is identified from the curve. A depth policy (minimum, random within a range, or random among all valid depths) is applied to choose the actual depth.</li>
+  <li><strong>Apply displacement</strong> — The masked coordinates stored in the depth curve at depth d are returned as the masked location. The displacement is deterministic given the depth and the road network: it follows the actual road network, landing on a real road node.</li>
+</ol>
+
+<h2 id="snap-cell">Snap cells and the k guarantee</h2>
+<p>Road nodes in the database are associated with a <em>snap cell</em> — a geographic cell that determines which addresses are considered to share the same masked location. The k_min value at depth d is the minimum number of real addresses in the snap cell of the masked node at depth d, over all possible origin positions within the origin node's snap cell.</p>
+<p>This conservative definition ensures that the k guarantee holds regardless of where within the cell the actual address lies. The exact k for a specific address (computed during live verification) may be higher.</p>
+
+<h2 id="inverse-k">Inverse-k guarantee</h2>
+<p>Standard k-anonymity protects the origin from an adversary who observes a masked location and asks "which of the k individuals in this area is the target?" The <em>inverse-k guarantee</em> protects against a complementary attack: an adversary who obtains a masked dataset and asks "which address in my database was masked to this location?" The inverse-k (k_inv) counts the number of distinct origin cells that could have produced the same masked location at the same depth — the more cells, the harder the reverse mapping.</p>
+
+<h2 id="traceback">Traceback metrics τ and α</h2>
+<p>Two additional metrics quantify attacker uncertainty beyond the basic k guarantee:</p>
+<ul>
+  <li><strong>τ (tau, traceback)</strong> — the number of road nodes that could have traced back to the origin node at this depth via the depth-first traversal that builds the depth curve. Larger τ means more possible depth curves pass through this masked node, adding uncertainty about the masking path taken.</li>
+  <li><strong>α (alpha, origin nodes)</strong> — the number of distinct origin cells from which the masked node is reachable. This measures geographic source ambiguity: an adversary who knows the masked location cannot identify which of the α cells was the source.</li>
+</ul>
+
+<h2 id="database">Precomputed database</h2>
+<p>The StreetMask database (<code>streetmask.sqlite</code>) stores depth curves for road nodes across hundreds of countries. It is built from population address data and the OpenStreetMap road network. Each road node's curve is computed once during database construction and compressed using zlib, making lookups fast and the database compact relative to the input data size.</p>
+<p>The database schema has two main tables:</p>
+<ul>
+  <li><code>node_curve</code> — one row per road node, containing the compressed depth curve BLOB and the compressed trace BLOB</li>
+  <li><code>node_rtree</code> — an R*-tree spatial index over node coordinates for fast nearest-neighbour lookup</li>
+</ul>
+<p>A secondary table <code>mask_run</code> stores run metadata including the country and the depth grid parameters used during construction.</p>
+
+<h2 id="policies">Depth selection policies</h2>
+<p>Four policies are available for selecting the masking depth from the set of valid depths (depths at which the k constraint is met). The policies trade displacement distance against attacker ambiguity. See the <a href="mask.html#policies">Mask page</a> for a full description of each policy.</p>
+
+<h2 id="references">References</h2>
+<p>StreetMask is part of the MapSafe suite of geoprivacy tools. The MapSafe approach to geospatial data sovereignty is described in:</p>
+<ul>
+  <li>Sharma, P., et al. "MapSafe: A complete tool for achieving geospatial data sovereignty." <em>Transactions in GIS</em>, 2024. <a href="https://onlinelibrary.wiley.com/doi/10.1111/tgis.13094" target="_blank" rel="noopener">doi:10.1111/tgis.13094</a></li>
+</ul>
+<p>The StreetMask forward masking algorithm is described in an upcoming GIScience paper. For pre-publication enquiries, please <a href="contact.html">contact us</a>.</p>
+
+</div>
+<nav class="guide-pager"><a href="export.html"><span aria-hidden="true">←</span> Export</a><a href="contact.html">Next: Contact <span aria-hidden="true">→</span></a></nav>
+<footer class="docs-footer"><p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made using <i class="icon-heart" aria-hidden="true"></i> <a href="https://colorlib.com" target="_blank">Colorlib.com</a><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p></footer>
+</main><aside class="toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><a href="#k-anonymity">k-Anonymity</a><a href="#forward-masking">Forward masking</a><a href="#snap-cell">Snap cells</a><a href="#inverse-k">Inverse-k guarantee</a><a href="#traceback">Traceback τ and α</a><a href="#database">Precomputed database</a><a href="#policies">Depth policies</a><a href="#references">References</a></nav></aside></div>
+<script>(function(){var menu=document.getElementById('docs-menu');var mq=window.matchMedia('(max-width: 900px)');function layout(){menu.open=!mq.matches}layout();if(mq.addEventListener){mq.addEventListener('change',layout)}else{mq.addListener(layout)}})();</script>
+</body>
+</html>

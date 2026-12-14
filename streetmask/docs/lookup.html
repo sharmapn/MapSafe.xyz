@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look Up | StreetMask Documentation</title>
+<link rel="icon" href="../../images/favicon.png">
+<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T3F5J4K9');</script>
+<style>
+:root{--green:#287842;--ink:#243329;--muted:#56655d;--line:#dce5df;--paper:#fff;--soft:#f4f7f4;--header-height:68px;--side-width:226px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--header-height) + 24px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:inherit;line-height:1.7;font-size:1rem}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #91c79e;outline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.025em;font-weight:650;margin:0}
+h1{font-size:clamp(2rem,3.2vw,2.8rem);margin:0 0 1.2rem}
+h2{font-size:clamp(1.45rem,2.4vw,1.85rem);margin:0 0 1rem}
+h3{font-size:1.18rem}
+p{margin:0 0 1rem;line-height:1.75;overflow-wrap:anywhere}p:last-child{margin-bottom:0}
+img{max-width:100%;height:auto}
+.skip-link{position:fixed;top:-100px;left:1rem;padding:.65rem 1rem;background:#fff;color:#1e6635;z-index:100}.skip-link:focus{top:1rem}
+.docs-header{position:sticky;top:0;z-index:20;min-height:var(--header-height);padding:.65rem clamp(1rem,3vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);background:var(--paper)}
+.brand{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;min-width:0;font-weight:650}
+.brand img{display:block;width:156px;max-width:42vw;background:white;border-radius:4px;padding:2px 5px}
+.brand-title{font-size:.95rem;line-height:1.25}.header-links{display:flex;gap:1.15rem;align-items:center;font-size:.9rem;white-space:nowrap}.header-links a{color:inherit;text-decoration:none}
+.docs-shell{display:grid;grid-template-columns:var(--side-width) minmax(0,1fr);max-width:1600px;margin:0 auto;align-items:start}
+.sidebar{position:sticky;top:var(--header-height);max-height:calc(100dvh - var(--header-height));overflow-y:auto;background:var(--soft);border-right:1px solid var(--line);padding:1.5rem 1rem}
+#docs-menu summary{display:none}#docs-menu nav{display:grid;gap:.16rem}.nav-label{font-size:.75rem;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:1.2rem .7rem .25rem}.nav-label:first-child{margin-top:0}
+.sidebar a{display:block;padding:.36rem .7rem;border-radius:5px;text-decoration:none;color:var(--ink);font-size:.94rem}.sidebar .nav-child{padding-left:1.25rem}.sidebar a:hover{background:#e8efe9}.sidebar a.current{color:var(--green);background:#e2efe5;font-weight:650}
+.docs-main{min-width:0;padding:clamp(1.5rem,3vw,3rem);max-width:1080px;width:100%;margin:0 auto}
+.breadcrumb{font-size:.83rem;color:var(--muted);margin-bottom:1.1rem}
+.action{display:inline-block;text-decoration:none;border:1px solid var(--green);padding:.55rem .9rem;border-radius:5px;color:var(--green);font-size:.94rem;font-weight:600}.action.primary{background:var(--green);color:white}
+.toc{display:none}
+.docs-footer{padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}.docs-footer p{line-height:1.6}
+@media(max-width:900px){.docs-shell{display:block}.sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:.7rem 1.25rem}#docs-menu summary{display:list-item;cursor:pointer;font-weight:650;color:var(--green);padding:.3rem 0}#docs-menu nav{padding:.75rem 0}.docs-main{padding:1.5rem clamp(1rem,4vw,2rem)}}
+@media(max-width:560px){:root{--header-height:62px}.brand{gap:.5rem}.brand img{width:108px}.brand-title{font-size:.8rem}.header-links{gap:.5rem;font-size:.8rem}.header-links a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--side-width:218px;--green:#287842}
+.docs-header{background:#287842;color:white;border-color:#287842;box-shadow:0 2px 6px #0001}.brand-title{font-size:1rem}
+.sidebar{background:#fff}.docs-main{max-width:1000px}
+@media(min-width:1350px){.docs-shell{grid-template-columns:var(--side-width) minmax(0,1fr) 190px}.toc{display:block;position:sticky;top:calc(var(--header-height) + 1.4rem);border-left:1px solid var(--line);padding:.25rem 1rem;max-height:calc(100vh - 110px);overflow:auto}.toc-title{font-size:.78rem;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:var(--muted);margin:0 0 .65rem}.toc a{display:block;padding:.24rem 0;text-decoration:none;color:var(--muted);font-size:.83rem}.toc a:hover{color:var(--green)}.toc-child{padding-left:.65rem!important}}
+.guide-content{min-width:0;overflow-wrap:anywhere}
+.guide-content h2{margin:2.1rem 0 1rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.guide-content h3{font-size:1.22rem;margin:1.6rem 0 .75rem}
+.guide-content p{line-height:1.78;margin:0 0 1rem}
+.guide-content ul,.guide-content ol{padding-left:1.5rem;margin:.6rem 0 1.2rem}
+.guide-content li{padding:.15rem 0;line-height:1.7}
+.guide-content img{display:block;max-width:100%!important;width:auto!important;height:auto!important;object-fit:contain;border:1px solid var(--line);border-radius:5px;margin:1rem 0;padding:.25rem;background:#fff}
+.guide-content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em;padding:.1rem .3rem;background:#edf4ee;border-radius:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+.guide-note{padding:1rem 1.2rem;background:#f3f7f3;border-left:3px solid var(--green);margin:1.4rem 0;border-radius:3px}
+.guide-pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0;border-top:1px solid var(--line);margin-top:2rem}
+.guide-pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:.6rem .9rem;font-weight:600;font-size:.92rem}
+.guide-pager a:hover{background:var(--soft)}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3F5J4K9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="docs-header"><a class="brand" href="../index.html"><img src="../../images/logo_name.png" alt="MapSafe"><span class="brand-title">StreetMask<br>Documentation</span></a><nav class="header-links" aria-label="External links"><a href="https://github.com/sharmapn/streetmask_desktop" target="_blank" rel="noopener">GitHub</a><a href="https://mapsafe.xyz/">MapSafe website</a></nav></header>
+<div class="docs-shell"><aside class="sidebar"><details id="docs-menu" open><summary>Documentation menu</summary><nav aria-label="Documentation"><div class="nav-label">Documentation</div><a href="index.html">Overview</a><a href="gettingstarted.html">Getting Started</a><div class="nav-label">Masking Steps</div><a class="nav-child" href="load.html">1. Load &amp; Target</a><a class="nav-child current" aria-current="page" href="lookup.html">2. Look Up</a><a class="nav-child" href="mask.html">3. Mask</a><a class="nav-child" href="verify.html">4. Verify</a><a class="nav-child" href="export.html">5. Export</a><div class="nav-label">Resources</div><a href="methodology.html">Methodology</a><a href="contact.html">Contact</a><a href="https://github.com/sharmapn/streetmask_desktop" target="_blank" rel="noopener">GitHub repository</a></nav></details></aside><main class="docs-main" id="main-content">
+
+<div class="breadcrumb"><a href="index.html">Documentation</a> / Step 2: Look Up</div>
+<h1>Step 2 — Look Up</h1>
+<div class="guide-content">
+
+<p>The Look Up step queries the StreetMask database or a surrogate model for each loaded point. It snaps every point to its nearest road node, retrieves the depth-to-k curve, and suggests the minimum masking depth that meets your k target.</p>
+
+<figure><img src="../images/step3-lookup.jpg" alt="Look Up step — suggested depths populated in the results table" loading="lazy"><figcaption>After Look Up — the results table shows the nearest road node, snap distance, and suggested minimum depth for each point.</figcaption></figure>
+
+<h2 id="modes">Database mode vs surrogate model mode</h2>
+<p>Two lookup modes are available:</p>
+<ul>
+  <li><strong>Database (exact)</strong> — queries the <code>streetmask.sqlite</code> file directly. Returns the exact depth curve stored for the nearest road node. Requires the database to be loaded.</li>
+  <li><strong>Surrogate model (~73&nbsp;%)</strong> — uses a lightweight machine-learning model to predict the depth without the full database. Faster but approximately 73&nbsp;% accurate. Useful when the database is unavailable or for a quick preview.</li>
+</ul>
+<div class="guide-note">Database mode is strongly recommended for published datasets. The surrogate model is intended for exploration and may underestimate the required depth, weakening the k guarantee.</div>
+
+<h2 id="snap">Snapping to the road network</h2>
+<p>Each address point is snapped to the nearest road node within a configurable search radius (default: 500 m). The snap uses the R*-tree spatial index built into the database, so it is fast even for large node counts.</p>
+<p>The <strong>Snap (m)</strong> column in the results table shows the Haversine distance from the input point to the snapped road node. Points with large snap distances may lie in areas with sparse road network coverage; the k guarantee still holds for the snapped node's cell, but the initial displacement already includes the snap offset.</p>
+<p>If no road node is found within the search radius, the point is marked as unsnapped and cannot be masked. This is rare in covered areas.</p>
+
+<h2 id="depth-curve">Depth-to-k curves</h2>
+<p>The database stores a compact depth curve for each road node. The curve records, for each masking depth from 1 to 50:</p>
+<ul>
+  <li>The masked node reached at that depth</li>
+  <li>The masked coordinates (lon, lat)</li>
+  <li>Network distance in metres from origin to masked node</li>
+  <li>k_min — the minimum k across all addresses in the snap cell</li>
+  <li>k_inv — the inverse-k guarantee (addresses that would map to the same masked node)</li>
+  <li>k_inv_any — inverse-k across all depths (attacker does not know depth)</li>
+  <li>feasible — whether the masked node was reachable in the road network</li>
+</ul>
+<p>The tool uses this curve to find the minimum depth at which <code>k_min ≥ target_k</code> (and optionally <code>k_inv ≥ target_k</code>). This depth is shown as the <strong>Depth</strong> value in the results table after masking.</p>
+
+<h2 id="trace">Traceback trace (τ and α)</h2>
+<p>The database also stores a trace table alongside each curve. The trace records, for each k target and depth policy combination:</p>
+<ul>
+  <li><strong>τ (tau)</strong> — the number of road nodes that could trace back to this origin node at this depth: a measure of attacker ambiguity. Higher τ means the attacker has more possible origin nodes to consider.</li>
+  <li><strong>α (alpha)</strong> — the number of distinct origin cells from which this masked node is reachable: a measure of geographic source ambiguity.</li>
+</ul>
+<p>These values are shown in the <strong>Traceback τ</strong> and <strong>Origin nodes α</strong> columns of the results table after masking.</p>
+
+<h2 id="infeasible">Unreachable k</h2>
+<p>If the depth curve for a point's road node never reaches the target k (even at maximum depth), the point is marked <strong>infeasible</strong> in the results table. This occurs when the population density around the road node is too low to achieve the requested k at any depth. Options in this case:</p>
+<ul>
+  <li>Lower the k target and re-run the lookup.</li>
+  <li>Use the minimum achievable k (shown in the results table).</li>
+  <li>Exclude the point from the released dataset.</li>
+</ul>
+
+</div>
+<nav class="guide-pager"><a href="load.html"><span aria-hidden="true">←</span> Load &amp; Target</a><a href="mask.html">Next: Mask <span aria-hidden="true">→</span></a></nav>
+<footer class="docs-footer"><p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made using <i class="icon-heart" aria-hidden="true"></i> <a href="https://colorlib.com" target="_blank">Colorlib.com</a><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p></footer>
+</main><aside class="toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><a href="#modes">Database vs model</a><a href="#snap">Snapping to road network</a><a href="#depth-curve">Depth-to-k curves</a><a href="#trace">Traceback τ and α</a><a href="#infeasible">Unreachable k</a></nav></aside></div>
+<script>(function(){var menu=document.getElementById('docs-menu');var mq=window.matchMedia('(max-width: 900px)');function layout(){menu.open=!mq.matches}layout();if(mq.addEventListener){mq.addEventListener('change',layout)}else{mq.addListener(layout)}})();</script>
+</body>
+</html>
